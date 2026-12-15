@@ -1,6 +1,6 @@
 // A página busca a versão nova quando há internet e usa a guardada quando não há.
 // Ao trocar ícones ou fonte, mude VERSAO.
-const VERSAO='minha-casa-2027-v1';
+const VERSAO='minha-casa-2027-v2';
 const ARQ=['./','manifest.webmanifest','outfit.woff2','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('minha-casa-2027-')&&n!==VERSAO).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

@@ -1,6 +1,6 @@
-# Minha casa 2027
+# Minha casa
 
-PWA que acende uma luz da casa a cada aporte do ano. Funciona sem internet e guarda os dados só no aparelho (`localStorage`). Nenhum valor pessoal fica no código.
+PWA que acende uma luz da casa a cada aporte, de 2027 a agosto de 2032. A barra mede só os aportes; a meta de cada ano é a soma deles, com correção anual. Funciona sem internet e guarda os dados só no aparelho (`localStorage`). Nenhum valor pessoal fica no código.
 
 ## Publicar
 - **GitHub Pages:** em Settings > Pages, escolha a fonte "GitHub Actions". Cada push na `main` publica a pasta `app/`.

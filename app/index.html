@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Minha casa 2027</title>
+<title>Minha casa</title>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0c3440">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Minha casa"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -53,9 +53,13 @@ html{background:#0c3440}body{-webkit-text-size-adjust:100%}button{-webkit-tap-hi
 #aviso{background:var(--luz);color:#17343a;padding:calc(env(safe-area-inset-top,0px) + 12px) max(5vw,16px) 12px;font-size:15px}
 #aviso button{background:none;border:0;text-decoration:underline;padding:0;font-weight:600}
 #aviso:not([hidden])~main .top{padding-top:22px}
-details{margin-top:30px}summary{font-size:20px;font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::after{content:"Abrir";margin-left:auto;font-size:15px;font-weight:500;color:var(--luz)}details[open]>summary::after{content:"Fechar"}summary{font-size:20px;font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
 .fim{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
 #ini .in{max-width:760px}
+#anos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
+#anos button{background:var(--pan);border:0;border-radius:12px;padding:8px 2px;font-weight:600;font-size:16px;line-height:1.2}#anos i{display:block;height:5px;border-radius:3px;background:#2b5d68;margin:6px 8px 0;overflow:hidden}#anos i b{display:block;height:100%;background:var(--coral)}
+#anos [aria-pressed=true]{background:var(--luz);color:#17343a}#anos [aria-pressed=true] i{background:#cdb277}
+.f1.hoje span{font-weight:600;color:var(--luz)}.grande{font-size:26px;font-weight:600;margin-top:14px}
 #tranca{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
 #tranca img{width:84px;height:84px;border-radius:20px;margin-bottom:16px}#tranca h2{margin:0}#tranca p{min-height:50px;max-width:320px;margin-top:6px}
 #bolas{display:flex;gap:16px;margin:12px 0 22px}#bolas i{width:15px;height:15px;border-radius:50%;border:2px solid var(--luz)}#bolas .c{background:var(--luz)}
@@ -66,7 +70,7 @@ details{margin-top:30px}summary{font-size:20px;font-weight:600;min-height:44px;d
 <div id="tranca" role="dialog" aria-modal="true" aria-labelledby="tt" hidden><img src="icons/icon-192.png" alt=""><h2 id="tt"></h2><p id="tp" class="soft" role="status"></p><div id="bolas" role="img" aria-label="0 de 6 números digitados"></div><div id="teclas"></div><button type="button" id="sec"></button></div>
 <div id="aviso" hidden>Para usar como app, toque em Compartilhar e em Adicionar à Tela de Início. Depois, abra sempre pelo ícone: os dados do ícone são separados dos do Safari. <button type="button" id="fechaAviso">Entendi</button></div>
 <main>
-<header class="top"><div class="in"><h1 id="tit">Acenda a sua casa em 2027</h1><p id="prox" class="soft">Preencha uma vez. Os valores ficam só neste aparelho.</p></div></header>
+<header class="top"><div class="in"><h1 id="tit">Acenda a sua casa</h1><p id="prox" class="soft">Preencha uma vez. Os valores ficam só neste aparelho.</p></div></header>
 <svg id="casa" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Casa de luxo com piscina ao anoitecer; cada aporte acende uma luz">
 <defs>
 <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3440"/><stop offset=".5" stop-color="#2f6b74"/><stop offset=".8" stop-color="#e98d70"/><stop offset="1" stop-color="#ffc08f"/></linearGradient>
@@ -120,31 +124,45 @@ details{margin-top:30px}summary{font-size:20px;font-weight:600;min-height:44px;d
 <section class="band bar" id="ini" hidden><div class="in"><h2>Comece com os seus números</h2><p class="soft">Se você recebeu um arquivo de dados, importe e pule o preenchimento.</p>
 <div class="row"><button type="button" class="btn" id="imp1">Importar arquivo</button><span id="msi" role="status" class="soft"></span></div><form id="f0" style="display:block"><div class="campos" id="c0"></div><button class="btn p">Começar</button></form></div></section>
 <div id="painel" hidden>
-<section class="band bar"><div class="in"><div class="trilho" role="img" id="trilho"><div id="cheio"></div></div>
-<div class="ends"><div><b id="pct"></b><span class="soft">do caminho de 2027 já feito</span></div><div><b id="falta"></b><span class="soft">para completar o ano</span></div></div>
+<section class="band bar"><div class="in"><div id="anos" role="group" aria-label="Escolha o ano"></div><div class="trilho" role="img" id="trilho"><div id="cheio"></div></div>
+<div class="ends"><div><b id="pct"></b><span class="soft" id="sp"></span></div><div><b id="falta"></b><span class="soft" id="sf"></span></div></div>
 <div class="row"><button type="button" class="btn" id="previa" aria-pressed="false">Ver a casa toda acesa</button><span id="estado" class="soft" role="status"></span></div></div></section>
-<section class="band"><div class="in"><h2>Cada aporte acende uma luz</h2><p class="soft">Toque no mês quando aportar. O valor entra no seu patrimônio, e tocar de novo desfaz. Os meses em terracota têm reforço.</p>
-<div class="meses" id="meses"></div>
-<form id="fm"><label for="pat">Patrimônio hoje, pelo Investidor10<input id="pat" inputmode="decimal" autocomplete="off"></label><button class="btn p">Atualizar</button><span id="msg" class="soft" role="status"></span></form></div></section>
-<section class="band bar"><div class="in"><h2 id="tl">O plano mês a mês</h2><p class="soft" id="sl"></p><svg id="linha" role="img" aria-label="Patrimônio previsto mês a mês em 2027 e o seu patrimônio"></svg></div></section>
-<section class="band fim"><div class="in"><h2>O que falta, em pedaços menores</h2><p class="soft">Cada barra enche conforme o dinheiro entra. À direita, quanto falta em cada uma.</p><div id="fontes"></div>
-<details id="aj"><summary>Ajustes e backup</summary><form id="f1" style="display:block;margin-top:8px"><div class="campos" id="c1"></div><button class="btn p">Salvar ajustes</button> <span id="msj" class="soft" role="status"></span></form>
+<section class="band"><div class="in"><h2>Cada aporte acende uma luz</h2><p class="soft">Toque no mês quando aportar. Tocar de novo desfaz. Os meses em terracota têm reforço.</p>
+<div class="meses" id="meses"></div></div></section>
+<section class="band bar"><div class="in"><h2 id="tl"></h2><p class="soft">Só o que você aporta, sem rendimento. A linha coral é o plano; a amarela é você.</p><svg id="linha" role="img" aria-label="Aportes somados mês a mês, plano e realizado"></svg></div></section>
+<section class="band"><div class="in"><h2>O que falta, em pedaços menores</h2><p class="soft">Cada barra enche conforme o dinheiro entra.</p><div id="fontes"></div></div></section>
+<section class="band bar"><div class="in"><h2>Quanto juntar em cada ano</h2><p class="soft" id="sa"></p><div id="metas"></div></div></section>
+<section class="band fim"><div class="in">
+<details id="dp" style="margin-top:0"><summary>Patrimônio no fim do ano</summary><p class="soft">Não mexe na barra. Preencha no fim do ano com o valor do Investidor10.</p>
+<form id="fm"><label for="pat">Patrimônio hoje<input id="pat" inputmode="decimal" autocomplete="off"></label><button class="btn p">Guardar</button><span id="msg" class="soft" role="status"></span></form>
+<p class="grande" id="esp"></p><p class="soft" id="cmp"></p></details>
+<details id="aj"><summary>Ajustes e backup</summary><form id="f1" style="display:block;margin-top:8px"><p id="ja" style="font-weight:600"></p><div class="campos" id="c1"></div><button class="btn p">Salvar ajustes</button> <span id="msj" class="soft" role="status"></span></form>
 <p class="soft" style="margin-top:26px">Apagar o ícone do app apaga os dados. Guarde um backup de vez em quando. O arquivo de backup não tem senha, então deixe-o em lugar seguro.</p>
 <div class="row"><button type="button" class="btn" id="exp">Exportar backup</button><button type="button" class="btn" id="imp2">Importar backup</button><button type="button" class="btn" id="troca">Trocar PIN</button><span id="msb" class="soft" role="status"></span></div></details>
-<p class="soft" style="margin-top:34px;font-size:14px">A linha do plano é uma simulação com o rendimento que você informou. O rendimento real pode ser maior, menor ou negativo. Análise educativa, não recomendação de investimento.</p></div></section>
+<p class="soft" style="margin-top:34px;font-size:14px">O patrimônio esperado é uma simulação com o rendimento que você informou. O rendimento real pode ser maior, menor ou negativo. Análise educativa, não recomendação de investimento.</p></div></section>
 </div><input type="file" id="arq" accept=".json,application/json" hidden></main>
 <script>
 {
 const $=s=>document.getElementById(s),CH='minha-casa-2027';
 const M=[['Janeiro','o jardim'],['Fevereiro','a entrada'],['Março','a sala de estar','plr','PLR'],['Abril','a cozinha'],['Maio','a suíte'],['Junho','o escritório'],['Julho','a fachada'],['Agosto','a piscina','fgts','FGTS'],['Setembro','a escada'],['Outubro','as palmeiras'],['Novembro','a garagem'],['Dezembro','a festa no terraço','dec','13º']];
-const C=[['ini','Patrimônio de partida','Quanto você tinha antes do primeiro aporte de 2027. Use 0 para contar só os aportes do ano'],['meta','Meta para o fim de 2027',''],['mes','Aporte de cada mês',''],['plr','PLR líquida, em março','Deixe vazio se ainda não souber'],['fgts','Saque do FGTS, em agosto','Deixe vazio se não tiver'],['dec','Décimo terceiro, em dezembro','Deixe vazio se não for aportar'],['taxa','Rendimento estimado ao ano (%)','Só para desenhar a linha do plano']];
-const R=v=>'R$ '+Math.abs(v).toLocaleString('pt-BR',{maximumFractionDigits:0}),cent=v=>Math.round(v*100)/100;
-// st: {v, cfg:{...C}, bal, done:{mes:valor somado}, hist:{mes:patrimônio}}
-let st=null,prev=false;
-const ap=i=>st.cfg.mes+(M[i][2]?st.cfg[M[i][2]]:0),nota=i=>M[i][2]&&st.cfg[M[i][2]]?' com '+M[i][3]:'',feito=i=>i in st.done;
+const K=[['mes','Aporte de cada mês',''],['plr','PLR líquida, em março','Deixe vazio se ainda não souber'],['fgts','Saque do FGTS, em agosto','Deixe vazio se não tiver'],['dec','Décimo terceiro, em dezembro','Deixe vazio se não for aportar']];
+const G=[['corr','Correção dos aportes por ano (%)','Aplicada a cada ano seguinte'],['ini','Patrimônio de partida','Opcional. Só para calcular o patrimônio esperado'],['taxa','Rendimento estimado ao ano (%)','Só para calcular o patrimônio esperado']],C=[...K,...G];
+const Y0=2027,Y1=2032,ANOS=[2027,2028,2029,2030,2031,2032];// em 2032 o plano vai até agosto, mês da compra
+const R=v=>'R$\u00a0'+Math.abs(v).toLocaleString('pt-BR',{maximumFractionDigits:0}),cent=v=>Math.round(v*100)/100,hojeISO=()=>new Date().toLocaleDateString('sv');
+// st v2: {v:2, corr, taxa, ini, anos:{ano:{mes?,plr?,fgts?,dec?,done:[meses],pat?,em?}}}. 2027 sempre tem os 4 valores;
+// nos outros anos, o valor que faltar vem do último ano definido, com a correção.
+let st=null,prev=false,ano=Math.min(Y1,Math.max(Y0,new Date().getFullYear()));
+const nm=y=>y===Y1?8:12;
+const val=(y,k)=>{if(k==='dec'&&y===Y1)return 0;let a=y;while(a>Y0&&!(k in st.anos[a]))a--;const v=st.anos[a][k];return a===y?v:Math.round(v*(1+st.corr/100)**(y-a)/10)*10};
+const ap=(i,y=ano)=>val(y,'mes')+(M[i][2]?val(y,M[i][2]):0),nota=i=>M[i][2]&&val(ano,M[i][2])?' com '+M[i][3]:'',feito=(i,y=ano)=>st.anos[y].done.includes(i);
+const meta=y=>{let s=0;for(let i=0;i<nm(y);i++)s+=ap(i,y);return s},junto=y=>st.anos[y].done.reduce((s,i)=>s+ap(i,y),0);
+// em 2032 as luzes de setembro a dezembro acendem junto com janeiro, fevereiro, março e agosto
+const EX={8:0,9:1,10:2,11:7},dono=j=>ano===Y1&&j>7?EX[j]:j,extra=i=>{const j=ano===Y1?Object.keys(EX).find(j=>EX[j]===i):null;return j?' e '+M[j][1]:''};
 const num=x=>{let t=String(x).replace(/[^\d.,]/g,'');t=t.includes(',')?t.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(t)?t.replace(/\./g,''):t;return parseFloat(t)};
-const valida=x=>{const c=x?.cfg;if(!c||!C.every(([k])=>Number.isFinite(c[k])&&c[k]>=0)||!(c.meta>0&&c.mes>0&&Number.isFinite(x.bal)&&x.bal>=0))return null;
- const lim=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>/^([0-9]|1[01])$/.test(k)&&Number.isFinite(v)));return{v:1,cfg:Object.fromEntries(C.map(([k])=>[k,c[k]])),bal:x.bal,done:lim(x.done),hist:lim(x.hist)}};
+const ok=v=>Number.isFinite(v)&&v>=0&&v<1e9,novo=c=>({v:2,corr:c.corr,taxa:c.taxa,ini:c.ini,anos:Object.fromEntries(ANOS.map(y=>[y,y===Y0?{mes:c.mes,plr:c.plr,fgts:c.fgts,dec:c.dec,done:[]}:{done:[]}]))});
+function valida(x){if(x?.cfg){const c=x.cfg;if(!['mes','plr','fgts','dec','ini','taxa'].every(k=>ok(c[k]))||!c.mes)return null;const n=novo({...c,corr:5});n.anos[Y0].done=Object.keys(x.done||{}).map(Number).filter(i=>i>=0&&i<12);return n}// dados da versão 1
+ if(x?.v!==2||!ok(x.corr)||x.corr>50||!ok(x.taxa)||x.taxa>50||!ok(x.ini)||!x.anos?.[Y0]||!K.every(([k])=>ok(x.anos[Y0][k]))||!x.anos[Y0].mes)return null;
+ const n={v:2,corr:x.corr,taxa:x.taxa,ini:x.ini,anos:{}};for(const y of ANOS){const a=x.anos[y]||{},b={done:[...new Set(Array.isArray(a.done)?a.done:[])].filter(i=>Number.isInteger(i)&&i>=0&&i<nm(y))};for(const[k]of K)if(ok(a[k]))b[k]=a[k];if(ok(a.pat)&&/^\d{4}-\d\d-\d\d$/.test(a.em)){b.pat=a.pat;b.em=a.em}n.anos[y]=b}return n}
 // Com PIN, o localStorage guarda só {enc,it,sal,iv,ct}. O PIN nunca é gravado: ele gera a chave (PBKDF2)
 // e o AES-GCM só abre os dados se a chave estiver certa. A chave fica na memória até o app travar.
 let chave=null,trava=null,fila=Promise.resolve(true);
@@ -170,47 +188,46 @@ s='';for(const[x,y,r,c]of[[420,96,52,'#ffe09a'],[610,66,40,'#ff9472'],[840,110,5
 
 $('meses').innerHTML=M.map((m,i)=>`<button type="button" id="m${i}" aria-pressed="false"><b>${m[0]}</b><span>${m[1]}</span><i id="v${i}"></i></button>`).join('');
 for(const p of['c0','c1'])$(p).innerHTML=C.map(([k,n,d])=>`<label for="${p+k}">${n}<input id="${p+k}" inputmode="decimal" autocomplete="off">${d?`<small>${d}</small>`:''}</label>`).join('');
-$('c0taxa').value='10';
-const campos=()=>C.forEach(([k])=>$('c1'+k).value=st.cfg[k]||k==='ini'?st.cfg[k].toLocaleString('pt-BR'):'');
-function ler(p){const c={};for(const[k,n]of C){const x=$(p+k).value.trim(),v=x?num(x):0;if(!Number.isFinite(v)||v>=1e9||(k==='ini'&&!x)||(['meta','mes'].includes(k)&&!(v>0)))return{erro:`Confira o campo "${n}".`};c[k]=v}if(c.taxa>50)return{erro:'O rendimento deve ser menor que 50% ao ano.'};if(c.meta<=c.ini)return{erro:'A meta precisa ser maior que o patrimônio de partida.'};return{c}}
-function plano(){const k=(1+st.cfg.taxa/100)**(1/12),o=[st.cfg.ini];let a=st.cfg.ini;for(let i=0;i<12;i++){a=a*k+ap(i);o.push(a)}return o}
-const casa=v=>'R$ '+(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
-function linha(){if(!st)return;const el=$('linha'),W=el.clientWidth,H=320,l=8,r=W-14,t=34,b=H-34;if(!W)return;
- const PL=plano(),META=st.cfg.meta,marco=[1e5,15e4,2e5,25e4,3e5,4e5,5e5,75e4,1e6].find(v=>v>st.cfg.ini&&v<Math.max(META,PL[12])),cem=marco?PL.findIndex(v=>v>=marco):-1;
- $('tl').textContent=cem>0?`Em ${M[cem-1][0].toLowerCase()}, o plano passa dos ${casa(marco)}`:'O plano mês a mês';
- const dif=META-PL[12];$('sl').textContent=(dif>500?`Com os aportes previstos, o ano termina a ${R(dif)} da meta. `:'Com os aportes previstos, o plano alcança a meta. ')+'A linha coral é o plano; a amarela é você.';
- const top=Math.max(META,st.bal,PL[12])*1.06,X=i=>l+20+(r-l-30)*i/12,Y=v=>b-(b-t)*Math.max(0,v)/top;
- const P=PL.map((v,i)=>`${X(i)} ${Y(v)}`).join('L'),h=[[0,st.cfg.ini],...Object.entries(st.hist).map(([k,v])=>[+k+1,v])].sort((a,b)=>a[0]-b[0]);
- if(h.length===1)h[0]=[0,st.bal];
- const u=h[h.length-1];let o=`<path d="M${X(0)} ${b}L${P}L${X(12)} ${b}Z" fill="#ff9472" opacity=".14"/>`;
- if(marco)o+=`<path d="M${l} ${Y(marco)}H${r}" stroke="#5f8f97" stroke-dasharray="4 5"/><text x="${l}" y="${Y(marco)-8}">${casa(marco)}</text>`;
- o+=`<path d="M${P}" fill="none" stroke="#ff9472" stroke-width="3"/>`;
- 'Início,Jan,Fev,Mar,Abr,Mai,Jun,Jul,Ago,Set,Out,Nov,Dez'.split(',').forEach((n,i)=>{if(W>560||i%3==0)o+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${n}</text>`});
- if(cem>0)o+=`<circle cx="${X(cem)}" cy="${Y(PL[cem])}" r="6" fill="#ff9472"/>`;
- o+=`<path d="M${X(12)} ${Y(PL[12])}V${Y(META)}" stroke="#fdf1e3" stroke-width="2" stroke-dasharray="3 5"/><circle cx="${X(12)}" cy="${Y(META)}" r="7" fill="#fdf1e3"/><text class="f" x="${r}" y="${Y(META)-14}" text-anchor="end">Meta: ${casa(META)}</text>`;
- o+=`<path d="M${h.map(([i,v])=>X(i)+' '+Y(v)).join('L')}" fill="none" stroke="#ffe09a" stroke-width="4"/>`+h.map(([i,v])=>`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="#ffe09a"/>`).join('');
- const fim=u[0]>6;o+=`<text class="f" x="${X(u[0])}" y="${Y(u[1])+28}" text-anchor="${fim?'end':'start'}">Você: ${R(u[1])}</text>`;el.innerHTML=o}
+$('c0taxa').value='10';$('c0corr').value='5';
+const campos=()=>{$('ja').textContent=ano<Y1?`Valores de ${ano}. Os anos seguintes partem deles, com a correção.`:`Valores de ${ano}, até agosto.`;K.forEach(([k])=>{const v=val(ano,k);$('c1'+k).value=v?v.toLocaleString('pt-BR'):''});$('c1dec').closest('label').hidden=ano===Y1;G.forEach(([k])=>$('c1'+k).value=st[k]||k==='corr'?st[k].toLocaleString('pt-BR'):'')};
+function ler(p){const c={};for(const[k,n]of C){const x=$(p+k).value.trim(),v=x?num(x):0;if(!ok(v)||(k==='mes'&&!v)||(['corr','taxa'].includes(k)&&v>50))return{erro:`Confira o campo "${n}".`};c[k]=v}return{c}}
+const fechou=y=>st.anos[y].em>=(y===Y1?`${y}-08-01`:`${y}-12-01`);
+function esperado(y){const k=(1+st.taxa/100)**(1/12);let a=st.ini;for(let w=Y0;w<=y;w++){for(let i=0;i<nm(w);i++)a=a*k+ap(i,w);if(w<y&&fechou(w))a=st.anos[w].pat}return a}
+function linha(){if(!st)return;const el=$('linha'),W=el.clientWidth,H=300,l=8,r=W-14,t=34,b=H-34,n=nm(ano),T=meta(ano);if(!W)return;
+ const PL=[0];for(let i=0;i<n;i++)PL.push(PL[i]+ap(i));const mei=PL.findIndex(v=>v>=T/2);$('tl').textContent=`Em ${M[mei-1][0].toLowerCase()}, você passa da metade`;
+ const d=st.anos[ano].done,u=d.length?Math.max(...d)+1:0,V=[0];for(let i=0;i<u;i++)V.push(V[i]+(d.includes(i)?ap(i):0));
+ const X=i=>l+20+(r-l-30)*i/n,Y=v=>b-(b-t)*v/(T*1.04),P=PL.map((v,i)=>`${X(i)} ${Y(v)}`).join('L');
+ let o=`<path d="M${P}L${X(n)} ${b}L${X(0)} ${b}Z" fill="#ff9472" opacity=".14"/><path d="M${P}" fill="none" stroke="#ff9472" stroke-width="3"/>`;
+ 'Início,Jan,Fev,Mar,Abr,Mai,Jun,Jul,Ago,Set,Out,Nov,Dez'.split(',').slice(0,n+1).forEach((m,i)=>{if(W>560||i%(n===8?2:3)===0)o+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${m}</text>`});
+ o+=`<circle cx="${X(mei)}" cy="${Y(PL[mei])}" r="6" fill="#ff9472"/><circle cx="${X(n)}" cy="${Y(T)}" r="7" fill="#fdf1e3"/><text class="f" x="${r}" y="${Y(T)-14}" text-anchor="end">${R(T)}</text>`;
+ o+=`<path d="M${V.map((v,i)=>X(i)+' '+Y(v)).join('L')}" fill="none" stroke="#ffe09a" stroke-width="4"/>`+V.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="#ffe09a"/>`).join('');
+ if(u&&u<n){const f=u>n/2;o+=`<text class="f" x="${X(u)+(f?0:8)}" y="${Math.min(b-6,Y(V[u])+26)}" text-anchor="${f?'end':'start'}">Você: ${R(V[u])}</text>`}el.innerHTML=o}
+function patr(){const a=st.anos[ano],e=esperado(ano),q=ano===Y1?`agosto de ${ano}`:`o fim de ${ano}`;if(document.activeElement!==$('pat'))$('pat').value=a.pat>=0?a.pat.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
+ if(!st.ini){$('esp').textContent='';$('cmp').textContent='Para ver o valor esperado, preencha o patrimônio de partida em Ajustes e backup.';return}
+ $('esp').textContent=`Esperado para ${q}: ${R(e)}`;const dif=a.pat-e;
+ $('cmp').textContent=!(a.pat>=0)?'O cálculo soma o patrimônio de partida, os aportes do plano e o rendimento estimado.':!fechou(ano)?`Guardado em ${a.em.split('-').reverse().join('/')}. A comparação aparece quando você preencher no fim do período.`:Math.abs(dif)<1?'Você terminou o período no valor esperado.':`Você terminou o período ${R(dif)} ${dif>0?'acima':'abaixo'} do esperado. Os próximos anos partem do valor real.`}
 function ver(){$('ini').hidden=!!st;$('painel').hidden=!st;if(!st)return;
- const{cfg}=st,META=cfg.meta,falta=Math.max(0,META-st.bal),p=Math.min(100,st.bal/META*100),pr=M.findIndex((_,i)=>!feito(i));
- $('tit').textContent=falta?`Faltam ${R(falta)} para a meta de 2027`:'Meta de 2027 batida';
- $('prox').textContent=!falta?`Você passou da meta em ${R(st.bal-META)}.`:pr<0?'Todos os aportes do ano foram feitos. O restante depende do rendimento ou de um aporte extra.':`Próxima luz: ${M[pr][1]}. Ela acende com o aporte de ${M[pr][0].toLowerCase()}, de ${R(ap(pr))}.`;
- $('cheio').style.width=p+'%';$('pct').textContent=p.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';$('falta').textContent=falta?'Faltam '+R(falta):'Nada falta';$('trilho').setAttribute('aria-label',$('pct').textContent+' da meta de 2027');
- document.querySelectorAll('.lz[data-m]').forEach(g=>g.classList.toggle('on',prev||feito(g.dataset.m)));$('estrelas').classList.toggle('on',prev||Object.keys(st.done).length>5);
- M.forEach((_,i)=>{const f=feito(i);$('m'+i).setAttribute('aria-pressed',f);$('m'+i).className=nota(i)?'r':'';$('v'+i).textContent=R(f?st.done[i]:ap(i))+nota(i)});
- if(document.activeElement!==$('pat'))$('pat').value=st.bal.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
- const soma=Object.values(st.done).reduce((a,b)=>a+b,0),ext=(k,m)=>feito(m)?cfg[k]:0,F=[['Aportes mensais',cfg.mes*12,Object.keys(st.done).length*cfg.mes],['PLR',cfg.plr,ext('plr',2)],['Décimo terceiro',cfg.dec,ext('dec',11)],['Saque do FGTS',cfg.fgts,ext('fgts',7)]];
- const resto=META-cfg.ini-F.reduce((a,f)=>a+f[1],0);F.push(['Rendimento e extras',resto,Math.max(0,st.bal-cfg.ini-soma)]);const mx=Math.max(...F.map(f=>f[1]));
- $('fontes').innerHTML=F.filter(f=>f[1]>0).map(([n,t,f])=>`<div class="f1"><span>${n}</span><div class="t" style="width:${Math.max(12,t/mx*100)}%"><div style="width:${Math.min(100,f/t*100)}%"></div></div><b>${f>=t-.5?'Completo':R(t-f)}</b></div>`).join('');linha()}
-const anota=()=>{const k=Object.keys(st.done).map(Number);if(k.length)st.hist[Math.max(...k)]=st.bal};
+ const T=meta(ano),J=junto(ano),falta=T-J,p=J/T*100,n=nm(ano),pr=M.findIndex((_,i)=>i<n&&!feito(i));
+ $('tit').textContent=falta>0?`Faltam ${R(falta)} para juntar em ${ano}`:`${ano} completo: ${R(T)} juntados`;
+ $('prox').textContent=pr<0?'A casa está toda acesa. Parabéns.':`Próxima luz: ${M[pr][1]}${extra(pr)}. Acende com o aporte de ${M[pr][0].toLowerCase()}, de ${R(ap(pr))}.`;
+ $('anos').innerHTML=ANOS.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===ano}">${y}<i><b style="width:${junto(y)/meta(y)*100}%"></b></i></button>`).join('');
+ $('cheio').style.width=p+'%';$('pct').textContent=p.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';$('sp').textContent=`dos aportes de ${ano}`;$('falta').textContent=falta>0?'Faltam '+R(falta):'Nada falta';$('sf').textContent=`de ${R(T)}`;$('trilho').setAttribute('aria-label',`${$('pct').textContent} dos aportes de ${ano}`);
+ document.querySelectorAll('.lz[data-m]').forEach(g=>g.classList.toggle('on',prev||feito(dono(+g.dataset.m))));$('estrelas').classList.toggle('on',prev||p>=50);
+ M.forEach((m,i)=>{const b=$('m'+i);b.hidden=i>=n;if(i>=n)return;b.setAttribute('aria-pressed',feito(i));b.className=nota(i)?'r':'';b.querySelector('span').textContent=m[1]+extra(i);$('v'+i).textContent=R(ap(i))+nota(i)});
+ const ext=(k,m)=>feito(m)?val(ano,k):0,F=[['Aportes mensais',val(ano,'mes')*n,st.anos[ano].done.length*val(ano,'mes')],['PLR',val(ano,'plr'),ext('plr',2)],['Saque do FGTS',val(ano,'fgts'),ext('fgts',7)],['Décimo terceiro',val(ano,'dec'),ext('dec',11)]],mx=Math.max(...F.map(f=>f[1]));
+ const bar=(n,t,f,w,txt,c='')=>`<div class="f1${c}"><span>${n}</span><div class="t" style="width:${Math.max(12,w)}%"><div style="width:${Math.min(100,f/t*100)}%"></div></div><b>${txt}</b></div>`;
+ $('fontes').innerHTML=F.filter(f=>f[1]>0).map(([n,t,f])=>bar(n,t,f,t/mx*100,f>=t?'Completo':'Faltam '+R(t-f))).join('');
+ const mt=ANOS.map(meta),mm=Math.max(...mt);$('metas').innerHTML=ANOS.map((y,i)=>bar(y===Y1?y+', até agosto':y,mt[i],junto(y),mt[i]/mm*100,R(mt[i]),y===ano?' hoje':'')).join('');
+ $('sa').textContent=`Os aportes sobem ${st.corr.toLocaleString('pt-BR')}% ao ano para acompanhar a inflação.`;patr();linha()}
 const bot=()=>{$('previa').setAttribute('aria-pressed',prev);$('previa').textContent=prev?'Voltar para hoje':'Ver a casa toda acesa'};
-M.forEach((_,i)=>$('m'+i).onclick=()=>{if(feito(i)){st.bal=Math.max(0,cent(st.bal-st.done[i]));delete st.done[i];delete st.hist[i]}else{st.done[i]=ap(i);st.bal=cent(st.bal+ap(i))}anota();prev=false;bot();ver();salvar()});
+$('anos').onclick=e=>{const b=e.target.closest('button');if(!b)return;ano=+b.dataset.y;prev=false;bot();for(const i of['msg','msj','msb'])$(i).textContent='';document.activeElement?.blur();campos();ver();$('anos').querySelector(`[data-y="${ano}"]`).focus({preventScroll:true})};
+M.forEach((_,i)=>$('m'+i).onclick=()=>{const a=st.anos[ano];a.done=a.done.includes(i)?a.done.filter(x=>x!==i):[...a.done,i];prev=false;bot();ver();salvar()});
 $('previa').onclick=()=>{prev=!prev;bot();ver();if(prev)$('casa').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('fm').onsubmit=async e=>{e.preventDefault();const v=num($('pat').value);if(!(v>=0&&v<1e9)){$('msg').textContent='Digite um valor válido, com vírgula nos centavos.';return}st.bal=cent(v);anota();$('pat').blur();ver();$('msg').textContent=await salvar()?'Patrimônio atualizado.':'Não foi possível salvar.'};
-$('f0').onsubmit=e=>{e.preventDefault();const{c,erro}=ler('c0');if(erro){$('msi').textContent=erro;$('msi').scrollIntoView({block:'center'});return}st={v:1,cfg:c,bal:c.ini,done:{},hist:{}};campos();ver();scrollTo(0,0);criar()};
+$('fm').onsubmit=async e=>{e.preventDefault();const x=$('pat').value.trim(),v=num(x),a=st.anos[ano];if(x&&!ok(v)){$('msg').textContent='Digite um valor, com vírgula nos centavos.';return}if(x){a.pat=cent(v);a.em=hojeISO()}else{delete a.pat;delete a.em}$('pat').blur();ver();$('msg').textContent=await salvar()?'Guardado.':'Não foi possível salvar.'};
+$('f0').onsubmit=e=>{e.preventDefault();const{c,erro}=ler('c0');if(erro){$('msi').textContent=erro;$('msi').scrollIntoView({block:'center'});return}st=novo(c);campos();ver();scrollTo(0,0);criar()};
 $('f1').onsubmit=async e=>{e.preventDefault();const{c,erro}=ler('c1');if(erro){$('msj').textContent=erro;return}
- const dif=c.ini-st.cfg.ini;st.cfg=c;st.bal=Math.max(0,cent(st.bal+dif));for(const k in st.hist)st.hist[k]=Math.max(0,cent(st.hist[k]+dif));
- for(const i in st.done){const n=ap(i);st.bal=Math.max(0,cent(st.bal+n-st.done[i]));st.done[i]=n}anota();ver();$('msj').textContent=await salvar()?'Ajustes salvos.':'Não foi possível salvar.'};
-$('exp').onclick=async()=>{const n='minha-casa-2027-backup.json',f=new File([JSON.stringify(st,null,1)],n,{type:'application/json'});
+ const a=st.anos[ano];for(const[k]of K)if(!(k==='dec'&&ano===Y1)&&c[k]!==val(ano,k))a[k]=c[k];for(const[k]of G)st[k]=c[k];campos();ver();$('msj').textContent=await salvar()?'Ajustes salvos.':'Não foi possível salvar.'};
+$('exp').onclick=async()=>{const n='minha-casa-backup.json',f=new File([JSON.stringify(st,null,1)],n,{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});$('msb').textContent='Backup pronto.';return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$('msb').textContent='Backup baixado.'};
 let pend=null;const abre=()=>$('arq').click();$('imp1').onclick=abre;$('imp2').onclick=async()=>{if(pend){st=pend;pend=null;$('imp2').textContent='Importar backup';campos();ver();$('msb').textContent=await salvar()?'Backup importado.':'Não foi possível salvar.'}else abre()};
@@ -229,7 +246,7 @@ const tent=()=>{try{const x=JSON.parse(localStorage.getItem(CT));return{n:+x.n||
 function tela(m,tit,txt,sec){trava=m;dig='';bolas();$('tt').textContent=tit;$('tp').textContent=txt;$('sec').textContent=sec||'';$('sec').hidden=!sec;$('tranca').hidden=false;document.querySelector('main').inert=true;$('aviso').inert=true;document.body.style.overflow='hidden'}
 function some(){trava=null;dig=um='';apagar=false;$('tranca').hidden=true;document.querySelector('main').inert=false;$('aviso').inert=false;document.body.style.overflow='';linha()}
 const criar=(txt)=>{um='';tela('criar','Crie um PIN de 6 números',txt||'O app vai pedir este PIN toda vez que abrir.',chave?'Cancelar':'')};
-function pedir(txt){st=null;chave=null;apagar=false;ver();$('ini').hidden=true;$('tit').textContent='Minha casa 2027';$('prox').textContent='';$('pat').value='';$('linha').innerHTML=$('fontes').innerHTML=$('sl').textContent='';C.forEach(([k])=>$('c1'+k).value='');M.forEach((_,i)=>$('v'+i).textContent='');document.querySelectorAll('.lz').forEach(g=>g.classList.remove('on'));tela('abrir','Digite o seu PIN',txt||'','Esqueci o PIN');espera()}
+function pedir(txt){st=null;chave=null;apagar=false;ver();$('ini').hidden=true;$('tit').textContent='Minha casa';$('prox').textContent='';$('pat').value='';for(const i of['linha','fontes','metas','anos','esp','cmp','tl','sf','falta','pct'])$(i).innerHTML='';C.forEach(([k])=>$('c1'+k).value='');M.forEach((_,i)=>$('v'+i).textContent='');document.querySelectorAll('.lz').forEach(g=>g.classList.remove('on'));tela('abrir','Digite o seu PIN',txt||'','Esqueci o PIN');espera()}
 function espera(){clearInterval(relogio);const f=()=>{const s=Math.ceil((tent().ate-Date.now())/1000),e=s>0&&trava==='abrir';$('teclas').querySelectorAll('button').forEach(b=>b.disabled=e);if(e)$('tp').textContent=`Muitas tentativas. Espere ${s>90?Math.ceil(s/60)+' minutos':s+' segundos'}.`;else{clearInterval(relogio);if($('tp').textContent.startsWith('Muitas'))$('tp').textContent=''}};f();if(tent().ate>Date.now())relogio=setInterval(f,1000)}
 async function pronto(){const p=dig;ocupado=true;try{
  if(trava==='criar'){if(/^(\d)\1{5}$/.test(p)||'01234567890'.includes(p)||'09876543210'.includes(p))return criar('Esse PIN é fácil de adivinhar. Escolha outro.');um=p;return tela('repetir','Digite o PIN de novo','Guarde bem: sem ele, só um backup recupera os dados.','Voltar')}
@@ -243,7 +260,7 @@ $('teclas').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.
 addEventListener('keydown',e=>{if(!trava)return;if(/^\d$/.test(e.key))tecla(e.key);else if(e.key==='Backspace')tecla('Apagar')});
 $('sec').onclick=()=>{if(ocupado)return;if(trava==='criar')return some();if(trava==='repetir')return criar();
  if(!apagar){apagar=true;$('tp').textContent='Não dá para recuperar o PIN. Você pode apagar tudo e importar um backup.';$('sec').textContent='Apagar os dados e recomeçar';return}
- localStorage.removeItem(CH);localStorage.removeItem(CT);clearInterval(relogio);$('teclas').querySelectorAll('button').forEach(b=>b.disabled=false);some();$('tit').textContent='Acenda a sua casa em 2027';$('prox').textContent='Preencha uma vez. Os valores ficam só neste aparelho.';ver()};
+ localStorage.removeItem(CH);localStorage.removeItem(CT);clearInterval(relogio);$('teclas').querySelectorAll('button').forEach(b=>b.disabled=false);some();$('tit').textContent='Acenda a sua casa';$('prox').textContent='Preencha uma vez. Os valores ficam só neste aparelho.';ver()};
 $('troca').onclick=()=>criar('Digite o PIN novo.');
 // trava de novo quando o app fica mais de 15 segundos fora da tela
 let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=Date.now();return}if(saiu&&Date.now()-saiu>15000&&chave&&!ocupado){fila.then(()=>pedir())}saiu=0});
