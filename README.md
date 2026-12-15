@@ -19,7 +19,7 @@ Cada ano tem um tema em `TEMA` (casa, jardim, vida, futuro, balões, mudança), 
 Firebase por REST, sem SDK. A `apiKey` é pública; quem protege é o login (e-mail/senha) com `firestore.rules`. Estrutura: `usuarios/{uid}/app/estado` e `usuarios/{uid}/relatorios/{AAAA-MM}`, cada um com um campo `json`. Se aparelho e nuvem mudarem ao mesmo tempo, o app pergunta quais dados ficam. Nunca crie nem publique chave de conta de serviço.
 
 ## Carteira
-A aba importa um `.json` por mês (`tipo: "relatorio-carteira"`, `mes`, `data`, `total`, `classes[{n,v,alvo}]`, `ativos[{n,c,v,var}]`, `rent12`, `cdi12`, `ipca12`, `pontos`, `fontes`). Não coloque esses arquivos no repositório.
+A aba importa um `.json` por mês (`tipo: "relatorio-carteira"`, `mes`, `data`, `total`, `classes[{n,v,alvo}]`, `ativos[{n,c,v,var}]`, `rent12`, `cdi12`, `ipca12`, `pontos`, `fontes`, `aporte{ano,itens[{n,m,r}]}`, em que `m` e `r` são os pesos da divisão do aporte mensal e dos reforços). Não coloque esses arquivos no repositório.
 
 ## PIN
 O PIN não é gravado. Ele gera uma chave (PBKDF2-SHA-256, 600 mil iterações, sal aleatório) que cifra os dados com AES-GCM. PIN errado não decifra. Após 5 erros, há uma espera crescente. Sem o PIN, só um backup recupera os dados.
