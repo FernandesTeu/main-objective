@@ -387,7 +387,7 @@ function carteira(){const ms=Object.keys(st.rel).sort().reverse();if(!st.rel[mes
   A=I.map((i,j)=>({n:i.n,a:me*i.m/sm,b:me*i.m/sm*nm(y)+ref*i.r/sr,c:cor[j%5]})),bl=(tit,tot,k)=>`<h3>${tit}: ${R(tot)}</h3><div class="fx" aria-hidden="true">${A.map(i=>`<i style="width:${i[k]/tot*100}%;background:${i.c}"></i>`).join('')}</div><ul class="at dv">${A.map(i=>`<li><span><i style="background:${i.c}"></i>${esc(i.n)}</span><b>${R(i[k])}</b><span>${pct(i[k]/tot*100)}</span></li>`).join('')}</ul>`;
   $('k0').innerHTML=bl(`Aporte de cada mês em ${y}`,me,'a')+bl(`Total de ${y}${ref>0?', com os reforços':''}`,an,'b')}
  const ant=ms[ms.indexOf(mesR)+1],k=(n,v)=>`<div><b>${v}</b><span class="soft">${n}</span></div>`;
- $('k1').innerHTML=`<div class="kp">${k('Patrimônio',din(q.total))}${ant?k('desde '+nomeM(ant),verV?(q.total<st.rel[ant].total?'− ':'+ ')+R(q.total-st.rel[ant].total):sin((q.total/st.rel[ant].total-1)*100)):''}${'ganho'in q?k('Ganho de capital',din(q.ganho)):''}${'prov12'in q?k('Proventos em 12 meses',din(q.prov12)):''}</div>`;
+ $('k1').innerHTML=`<div class="kp">${k('Patrimônio',din(q.total))}${ant?k('desde '+nomeM(ant),verV?(q.total<st.rel[ant].total?'− ':'+ ')+R(q.total-st.rel[ant].total):sin((q.total/st.rel[ant].total-1)*100)):''}${'ganho'in q?k('Ganho de capital',din(q.ganho)):''}${'prov12'in q?k('Proventos em 12 meses',din(q.prov12))+k('Proventos por mês, em média',din(q.prov12/12)):''}</div>`;
  const mx=Math.max(...C.map(c=>Math.max(c.p,c.alvo))),bx=(v,m,cl='',tx=pct(v))=>`<i class="${cl}"><b style="width:${Math.max(.5,Math.abs(v)/m*72)}%"></b>${tx}</i>`,sec=(b,h,c)=>`<section class="band${b?' bar':''}"><div class="in"><h2>${h}</h2>${c}</div></section>`;
  let o=sec(1,'Alocação atual e alvo',`<p class="soft">Em amarelo, o que você tem. Em cinza, o seu alvo.</p>`+C.map(c=>`<div class="par"><span>${esc(c.n)}</span><div>${bx(c.p,mx)}${bx(c.alvo,mx,'al')}</div></div>`).join(''));
  if('rent12'in q){const L=[['Carteira',q.rent12],['CDI',q.cdi12],['Inflação',q.ipca12]].filter(l=>fin(l[1])),m=Math.max(...L.map(l=>Math.abs(l[1])))||1;
@@ -474,7 +474,7 @@ $('troca').onclick=()=>criar('Digite o PIN novo.');
 let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=Date.now();return}if(saiu&&Date.now()-saiu>15000&&chave&&!ocupado){fila.then(()=>pedir())}else sincroniza();saiu=0});
 const ro=new ResizeObserver(linha);ro.observe($('linha'));{const g=bruto();if(g&&!g.enc){st=valida(g);if(st)Object.assign(st,local())}}if(st)campos();ver();if(bruto()?.enc)pedir();else if(st)criar();
 // avisa quando o site tem uma versão mais nova que a aberta; mude VERSAO_APP a cada publicação
-const VERSAO_APP='2026-12-15-i';$('vs').textContent='Versão '+VERSAO_APP;let html=null,viu=0;
+const VERSAO_APP='2026-12-15-j';$('vs').textContent='Versão '+VERSAO_APP;let html=null,viu=0;
 async function confere(){if(Date.now()-viu<60000)return;viu=Date.now();try{const x=await fetch('./?v='+Date.now(),{cache:'no-store'});if(!x.ok)return;const h=await x.text(),v=h.match(/VERSAO_APP='([^']+)'/)?.[1];if(v&&v!==VERSAO_APP){html=h;$('nova').hidden=false}}catch(e){}}
 $('atu').onclick=async()=>{await fila;try{for(const n of await caches.keys())if(n.startsWith('minha-casa-'))await(await caches.open(n)).put('./',new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}}))}catch(e){}location.reload()};
 confere();document.addEventListener('visibilitychange',()=>{if(!document.hidden)confere()});
