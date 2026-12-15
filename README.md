@@ -10,7 +10,7 @@ PWA que acende uma luz da casa a cada aporte, de 2027 a agosto de 2032. A barra 
 Abra o endereço no Safari, toque em Compartilhar e em Adicionar à Tela de Início. Abra sempre pelo ícone.
 
 ## Atualizar
-Edite `app/index.html` e publique. O app busca a versão nova quando abre com internet. Ao trocar ícones ou fonte, mude `VERSAO` em `app/sw.js`.
+Edite `app/index.html`, mude `VERSAO_APP` e publique. Quem estiver com a versão antiga vê o aviso "Atualizar agora". O app busca a versão nova quando abre com internet. Ao trocar ícones ou fonte, mude `VERSAO` em `app/sw.js`.
 
 ## Histórias e extras
 Cada ano tem um tema em `TEMA` (casa, jardim, vida, futuro, balões, mudança), com um desenho por mês. A cena acumula o que foi marcado nos anos anteriores; `SO` lista os itens que só aparecem no próprio ano e `MOVE` ajusta posições. Aportes extras ficam em `anos[ano].ext` e contam na barra do ano.

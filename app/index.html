@@ -56,6 +56,8 @@ html{background:#0c3440}body{-webkit-text-size-adjust:100%}button{-webkit-tap-hi
 details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::after{content:"Abrir";margin-left:auto;font-size:15px;font-weight:500;color:var(--luz)}details[open]>summary::after{content:"Fechar"}summary{font-size:20px;font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
 .fim{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
 #ini .in{max-width:760px}
+#nova{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:12;max-width:520px;margin:auto;background:#6fd39a;color:#0c2a22;border-radius:14px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;box-shadow:0 6px 24px #0008}
+#nova button{background:#0c2a22;color:#fff;border:0;border-radius:22px;padding:8px 16px;font-weight:600;flex:none}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;background:var(--deep);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 #nav button{background:none;border:0;min-height:54px;font-weight:600;color:var(--soft)}#nav [aria-pressed=true]{color:#17343a;background:var(--luz)}
 .com-nav{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 54px)}
@@ -86,6 +88,7 @@ h3{font-size:18px;font-weight:600;margin:26px 0 0}.vd{color:#8fe8b4}
 </style></head><body>
 <div id="tranca" role="dialog" aria-modal="true" aria-labelledby="tt" hidden><img src="icons/icon-192.png" alt=""><h2 id="tt"></h2><p id="tp" class="soft" role="status"></p><div id="bolas" role="img" aria-label="0 de 6 números digitados"></div><div id="teclas"></div><button type="button" id="sec"></button></div>
 <div id="aviso" hidden>Para usar como app, toque em Compartilhar e em Adicionar à Tela de Início. Depois, abra sempre pelo ícone: os dados do ícone são separados dos do Safari. <button type="button" id="fechaAviso">Entendi</button></div>
+<div id="nova" hidden>Há uma versão nova do app. <button type="button" id="atu">Atualizar agora</button></div>
 <main>
 <section class="band" id="conf" hidden><div class="in"><h2>Os dados daqui e da nuvem são diferentes</h2><p>Escolha quais ficam. Os outros serão substituídos.</p><div class="row"><button type="button" class="btn" id="cfA">Ficar com os deste aparelho</button><button type="button" class="btn" id="cfN">Ficar com os da nuvem</button></div></div></section>
 <header class="top"><div class="in"><h1 id="tit">Acenda a sua casa</h1><p id="prox" class="soft">Seus valores ficam protegidos pelo PIN neste aparelho.</p></div></header>
@@ -163,7 +166,7 @@ h3{font-size:18px;font-weight:600;margin:26px 0 0}.vd{color:#8fe8b4}
 <details id="nv"><summary>Nuvem</summary><p class="soft">Guarda uma cópia dos seus dados e mantém os aparelhos iguais. Sem entrar, tudo fica só aqui.</p><div id="nf"><form id="lg1"><label for="em1">E-mail<input id="em1" type="email" autocomplete="username" autocapitalize="none" inputmode="email"></label><label for="sn1">Senha<input id="sn1" type="password" autocomplete="current-password"></label><button class="btn p">Entrar</button><span id="ml1" class="soft" role="status"></span></form></div><div id="nd" hidden><p id="nq" style="margin-top:14px;font-weight:600"></p><p id="ns" class="soft" role="status"></p><div class="row"><button type="button" class="btn" id="syn">Sincronizar agora</button><button type="button" class="btn" id="sai">Sair da nuvem</button></div></div></details>
 <details id="aj"><summary>Ajustes e backup</summary><form id="f1" style="display:block;margin-top:8px"><p id="ja" style="font-weight:600"></p><div class="campos" id="c1"></div><button class="btn p">Salvar ajustes</button> <span id="msj" class="soft" role="status"></span></form>
 <p class="soft" style="margin-top:26px">Apagar o ícone do app apaga os dados. Guarde um backup de vez em quando. O arquivo de backup não tem senha, então deixe-o em lugar seguro.</p>
-<div class="row"><button type="button" class="btn" id="exp">Exportar backup</button><button type="button" class="btn" id="imp2">Importar backup</button><button type="button" class="btn" id="troca">Trocar PIN</button><span id="msb" class="soft" role="status"></span></div></details>
+<div class="row"><button type="button" class="btn" id="exp">Exportar backup</button><button type="button" class="btn" id="imp2">Importar backup</button><button type="button" class="btn" id="troca">Trocar PIN</button><span id="msb" class="soft" role="status"></span></div><p class="soft" id="vs" style="margin-top:14px;font-size:14px"></p></details>
 <p class="soft" style="margin-top:34px;font-size:14px">O patrimônio esperado é uma simulação com o rendimento que você informou. O rendimento real pode ser maior, menor ou negativo. Análise educativa, não recomendação de investimento.</p></div></section>
 </div><div id="cart" hidden><section class="band"><div class="in"><h2 class="g" id="kt"></h2><p class="soft" id="ks"></p>
 <div id="k0"></div><div class="row"><label for="km" id="kl">Mês<select id="km"></select></label><button type="button" class="btn" id="kv" aria-pressed="false">Mostrar valores</button></div><div id="k1"></div></div></section><div id="k2"></div>
@@ -373,7 +376,7 @@ function carteira(){const ms=Object.keys(st.rel).sort().reverse();if(!st.rel[mes
  $('km').innerHTML=ms.map(m=>`<option value="${m}"${m===mesR?' selected':''}>${nomeM(m)}</option>`).join('');$('kv').textContent=verV?'Esconder valores':'Mostrar valores';$('kv').setAttribute('aria-pressed',verV);
  const C=q.classes.map(c=>({...c,p:c.v/q.total*100})).map(c=>({...c,d:c.p-c.alvo})),lo=[...C].sort((a,b)=>a.d-b.d)[0];
  $('kt').textContent=lo.d<-1?`${lo.n} está ${Math.round(-lo.d)} ${Math.round(-lo.d)===1?'ponto':'pontos'} abaixo do alvo`:'A carteira está perto do alvo';$('ks').textContent=`Posição de ${q.data.split('-').reverse().join('/')}.`;
- if(q.aporte){const y=q.aporte.ano,I=q.aporte.itens,sm=I.reduce((s,i)=>s+i.m,0),sr=I.reduce((s,i)=>s+i.r,0),me=val(y,'mes'),an=meta(y),ref=an-me*nm(y),cor=['var(--luz)','var(--coral)','#6fd39a','#8fb8ff','#d9a6ff'],
+ if(!q.aporte)$('k0').innerHTML='<p class="soft" style="margin-top:14px">Este relatório está sem a divisão do aporte. Importe o arquivo de novo para ela aparecer aqui.</p>';if(q.aporte){const y=q.aporte.ano,I=q.aporte.itens,sm=I.reduce((s,i)=>s+i.m,0),sr=I.reduce((s,i)=>s+i.r,0),me=val(y,'mes'),an=meta(y),ref=an-me*nm(y),cor=['var(--luz)','var(--coral)','#6fd39a','#8fb8ff','#d9a6ff'],
   A=I.map((i,j)=>({n:i.n,a:me*i.m/sm,b:me*i.m/sm*nm(y)+ref*i.r/sr,c:cor[j%5]})),bl=(tit,tot,k)=>`<h3>${tit}: ${R(tot)}</h3><div class="fx" aria-hidden="true">${A.map(i=>`<i style="width:${i[k]/tot*100}%;background:${i.c}"></i>`).join('')}</div><ul class="at dv">${A.map(i=>`<li><span><i style="background:${i.c}"></i>${esc(i.n)}</span><b>${R(i[k])}</b><span>${pct(i[k]/tot*100)}</span></li>`).join('')}</ul>`;
   $('k0').innerHTML=bl(`Aporte de cada mês em ${y}`,me,'a')+bl(`Total de ${y}${ref>0?', com os reforços':''}`,an,'b')}
  const ant=ms[ms.indexOf(mesR)+1],k=(n,v)=>`<div><b>${v}</b><span class="soft">${n}</span></div>`;
@@ -463,6 +466,11 @@ $('troca').onclick=()=>criar('Digite o PIN novo.');
 // trava de novo quando o app fica mais de 15 segundos fora da tela
 let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=Date.now();return}if(saiu&&Date.now()-saiu>15000&&chave&&!ocupado){fila.then(()=>pedir())}else sincroniza();saiu=0});
 const ro=new ResizeObserver(linha);ro.observe($('linha'));{const g=bruto();if(g&&!g.enc){st=valida(g);if(st)Object.assign(st,local())}}if(st)campos();ver();if(bruto()?.enc)pedir();else if(st)criar();
+// avisa quando o site tem uma versão mais nova que a aberta; mude VERSAO_APP a cada publicação
+const VERSAO_APP='2026-12-15-g';$('vs').textContent='Versão '+VERSAO_APP;let html=null,viu=0;
+async function confere(){if(Date.now()-viu<60000)return;viu=Date.now();try{const x=await fetch('./?v='+Date.now(),{cache:'no-store'});if(!x.ok)return;const h=await x.text(),v=h.match(/VERSAO_APP='([^']+)'/)?.[1];if(v&&v!==VERSAO_APP){html=h;$('nova').hidden=false}}catch(e){}}
+$('atu').onclick=async()=>{await fila;try{for(const n of await caches.keys())if(n.startsWith('minha-casa-'))await(await caches.open(n)).put('./',new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}}))}catch(e){}location.reload()};
+confere();document.addEventListener('visibilitychange',()=>{if(!document.hidden)confere()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
