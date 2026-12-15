@@ -56,6 +56,8 @@ html{background:#0c3440}body{-webkit-text-size-adjust:100%}button{-webkit-tap-hi
 details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::after{content:"Abrir";margin-left:auto;font-size:15px;font-weight:500;color:var(--luz)}details[open]>summary::after{content:"Fechar"}summary{font-size:20px;font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
 .fim{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
 #ini .in{max-width:760px}
+.esc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}.esc button{background:var(--pan);border:1.5px solid var(--line);border-radius:14px;padding:18px;text-align:left}.esc b{display:block;font-size:19px;font-weight:600}.esc span{color:var(--soft)}#e0{background:var(--luz);color:#17343a;border-color:var(--luz)}#e0 span{color:#4a4a30}
+.volta{background:none;border:0;text-decoration:underline;color:var(--soft);padding:0;margin-top:18px}
 #nova{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:12;max-width:520px;margin:auto;background:#6fd39a;color:#0c2a22;border-radius:14px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;box-shadow:0 6px 24px #0008}
 #nova button{background:#0c2a22;color:#fff;border:0;border-radius:22px;padding:8px 16px;font-weight:600;flex:none}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;background:var(--deep);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -143,8 +145,11 @@ h3{font-size:18px;font-weight:600;margin:26px 0 0}.vd{color:#8fe8b4}
 <g class="lz" data-m="11"><path d="M782 268q14 14 28 0t28 0 28 0 28 0" stroke="#5a3a2c" stroke-width="1.5" fill="none"/><g id="varal"></g><path d="M812 330v-14h52v14M838 316v-14" stroke="#fffaf2" stroke-width="4" fill="none"/></g>
 <g id="frente"></g><g id="fogos" class="lz"></g>
 </svg>
-<section class="band bar" id="ini" hidden><div class="in"><details style="margin:0 0 26px"><summary>Já uso em outro aparelho</summary><p class="soft">Entre para trazer seus dados da nuvem.</p><form id="lg0"><label for="em0">E-mail<input id="em0" type="email" autocomplete="username" autocapitalize="none" inputmode="email"></label><label for="sn0">Senha<input id="sn0" type="password" autocomplete="current-password"></label><button class="btn p">Entrar</button><span id="ml0" class="soft" role="status"></span></form></details><h2>Comece com os seus números</h2><p class="soft">Se você recebeu um arquivo de dados, importe e pule o preenchimento.</p>
-<div class="row"><button type="button" class="btn" id="imp1">Importar arquivo</button><span id="msi" role="status" class="soft"></span></div><form id="f0" style="display:block"><div class="campos" id="c0"></div><button class="btn p">Começar</button></form></div></section>
+<section class="band bar" id="ini" hidden><div class="in">
+<div id="esc"><h2>Como você quer começar?</h2><div class="esc"><button type="button" id="e0"><b>Entrar na minha conta</b><span>Já usei o app e quero meus dados da nuvem</span></button><button type="button" id="e1"><b>Inserir meus dados</b><span>Preencher agora ou importar um arquivo</span></button></div></div>
+<div id="pl" hidden><h2>Entrar na minha conta</h2><p class="soft">Use o e-mail e a senha que você criou para o app.</p><form id="lg0"><label for="em0">E-mail<input id="em0" type="email" autocomplete="username" autocapitalize="none" inputmode="email"></label><label for="sn0">Senha<input id="sn0" type="password" autocomplete="current-password"></label><button class="btn p">Entrar</button><span id="ml0" class="soft" role="status"></span></form><button type="button" class="volta">Voltar</button></div>
+<div id="pd" hidden><h2>Inserir meus dados</h2><p class="soft" id="pdm">Tem um arquivo de dados ou um backup? Importe e pule o preenchimento.</p><div class="row"><button type="button" class="btn" id="imp1">Importar arquivo</button><span id="msi" role="status" class="soft"></span></div><form id="f0" style="display:block"><div class="campos" id="c0"></div><button class="btn p">Começar</button></form><button type="button" class="volta">Voltar</button></div>
+</div></section>
 <div id="painel" hidden>
 <section class="band bar"><div class="in"><h2 id="tema"></h2><div id="anos" role="group" aria-label="Escolha o ano"></div><div class="trilho" role="img" id="trilho"><div id="cheio"></div></div>
 <div class="ends"><div><b id="pct"></b><span class="soft" id="sp"></span></div><div><b id="falta"></b><span class="soft" id="sf"></span></div></div>
@@ -320,6 +325,8 @@ function patr(){const a=st.anos[ano],e=esperado(ano),q=ano===Y1?`agosto de ${ano
  if(!st.ini){$('esp').textContent='';$('cmp').textContent='Para ver o valor esperado, preencha o patrimônio de partida em Ajustes e backup.';return}
  $('esp').textContent=`Esperado para ${q}: ${R(e)}`;const dif=a.pat-e;
  $('cmp').textContent=!(a.pat>=0)?'O cálculo soma o patrimônio de partida, os aportes do plano e o rendimento estimado.':!fechou(ano)?`Guardado em ${a.em.split('-').reverse().join('/')}. A comparação aparece quando você preencher no fim do período.`:Math.abs(dif)<1?'Você terminou o período no valor esperado.':`Você terminou o período ${R(dif)} ${dif>0?'acima':'abaixo'} do esperado. Os próximos anos partem do valor real.`}
+const passo=k=>{for(const[i,v]of[['esc',!k],['pl',k==='pl'],['pd',k==='pd']])$(i).hidden=!v};
+$('e0').onclick=()=>{passo('pl');$('em0').focus()};$('e1').onclick=()=>passo('pd');document.querySelectorAll('.volta').forEach(b=>b.onclick=()=>passo(''));
 let aba='casa';
 function ver(){const k=!!st&&aba==='cart';$('ini').hidden=!!st;$('painel').hidden=!st||k;$('cart').hidden=!k;document.querySelector('.top').hidden=k;$('casa').style.display=k?'none':'';$('nav').hidden=!st;document.body.classList.toggle('com-nav',!!st);$('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===aba));if(!st)return;telaNuvem();if(k)return carteira();monta();
  const T=meta(ano),J=junto(ano),falta=T-J,p=J/T*100,n=nm(ano),pr=M.findIndex((_,i)=>i<n&&!feito(i)),X=st.anos[ano].ext,xs=exs(ano),fim=falta<=0;
@@ -431,7 +438,7 @@ $('cfA').onclick=()=>{if(!confl)return;st.ver=confl.ver;st.sujo=true;confl=null;
 $('cfN').onclick=()=>{if(!confl)return;Object.assign(st,nucleo(confl.x));st.ver=confl.ver;st.sujo=false;confl=null;$('conf').hidden=true;campos();ver();salvar(false).then(sincroniza)};
 for(const i of['0','1'])$('lg'+i).onsubmit=async e=>{e.preventDefault();const em=$('em'+i).value.trim(),sn=$('sn'+i).value,ms=$('ml'+i),b=e.target.querySelector('button');if(!em||!sn){ms.textContent='Preencha e-mail e senha.';return}b.disabled=true;ms.textContent='Entrando…';
  try{const se=await entra(em,sn);$('sn'+i).value='';if(st){if(trava)return;if(st.sess?.uid!==se.uid)st.ver=null;st.sess=se;ms.textContent='';telaNuvem();await salvar(false);sincroniza();return}
-  const q=await le(se);if(st||trava)return;if(!q||!q.x){pre=se;ms.textContent='Você entrou, mas ainda não há dados na nuvem. Preencha abaixo para começar.';return}
+  const q=await le(se);if(st||trava)return;if(!q||!q.x){pre=se;ms.textContent='';$('pdm').textContent='Você entrou, e a nuvem ainda está vazia. Importe um arquivo ou preencha abaixo: os dados sobem sozinhos.';passo('pd');return}
   const n=Object.assign(q.x,local(),{sess:se,ver:q.ver,sujo:false,rel:await leRel(se)});if(st||trava)return;st=n;ms.textContent='';campos();ver();scrollTo(0,0);criar()
  }catch(x){ms.textContent=x.message}finally{b.disabled=false}};
 $('syn').onclick=()=>sincroniza();
@@ -461,13 +468,13 @@ $('teclas').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.
 addEventListener('keydown',e=>{if(!trava)return;if(/^\d$/.test(e.key))tecla(e.key);else if(e.key==='Backspace')tecla('Apagar')});
 $('sec').onclick=()=>{if(ocupado)return;if(trava==='criar')return some();if(trava==='repetir')return criar();
  if(!apagar){apagar=true;$('tp').textContent='Não dá para recuperar o PIN. Você pode apagar tudo daqui e entrar na nuvem ou importar um backup.';$('sec').textContent='Apagar os dados e recomeçar';return}
- localStorage.removeItem(CH);localStorage.removeItem(CT);clearInterval(relogio);pre=null;$('teclas').querySelectorAll('button').forEach(b=>b.disabled=false);some();$('tit').textContent='Acenda a sua casa';$('prox').textContent='Seus valores ficam protegidos pelo PIN neste aparelho.';ver()};
+ localStorage.removeItem(CH);localStorage.removeItem(CT);clearInterval(relogio);pre=null;passo('');$('teclas').querySelectorAll('button').forEach(b=>b.disabled=false);some();$('tit').textContent='Acenda a sua casa';$('prox').textContent='Seus valores ficam protegidos pelo PIN neste aparelho.';ver()};
 $('troca').onclick=()=>criar('Digite o PIN novo.');
 // trava de novo quando o app fica mais de 15 segundos fora da tela
 let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=Date.now();return}if(saiu&&Date.now()-saiu>15000&&chave&&!ocupado){fila.then(()=>pedir())}else sincroniza();saiu=0});
 const ro=new ResizeObserver(linha);ro.observe($('linha'));{const g=bruto();if(g&&!g.enc){st=valida(g);if(st)Object.assign(st,local())}}if(st)campos();ver();if(bruto()?.enc)pedir();else if(st)criar();
 // avisa quando o site tem uma versão mais nova que a aberta; mude VERSAO_APP a cada publicação
-const VERSAO_APP='2026-12-15-h';$('vs').textContent='Versão '+VERSAO_APP;let html=null,viu=0;
+const VERSAO_APP='2026-12-15-i';$('vs').textContent='Versão '+VERSAO_APP;let html=null,viu=0;
 async function confere(){if(Date.now()-viu<60000)return;viu=Date.now();try{const x=await fetch('./?v='+Date.now(),{cache:'no-store'});if(!x.ok)return;const h=await x.text(),v=h.match(/VERSAO_APP='([^']+)'/)?.[1];if(v&&v!==VERSAO_APP){html=h;$('nova').hidden=false}}catch(e){}}
 $('atu').onclick=async()=>{await fila;try{for(const n of await caches.keys())if(n.startsWith('minha-casa-'))await(await caches.open(n)).put('./',new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}}))}catch(e){}location.reload()};
 confere();document.addEventListener('visibilitychange',()=>{if(!document.hidden)confere()});
