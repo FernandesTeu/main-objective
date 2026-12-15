@@ -56,7 +56,14 @@ html{background:#0c3440}body{-webkit-text-size-adjust:100%}button{-webkit-tap-hi
 details{margin-top:30px}summary{font-size:20px;font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
 .fim{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
 #ini .in{max-width:760px}
+#tranca{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+#tranca img{width:84px;height:84px;border-radius:20px;margin-bottom:16px}#tranca h2{margin:0}#tranca p{min-height:50px;max-width:320px;margin-top:6px}
+#bolas{display:flex;gap:16px;margin:12px 0 22px}#bolas i{width:15px;height:15px;border-radius:50%;border:2px solid var(--luz)}#bolas .c{background:var(--luz)}
+#teclas{display:grid;grid-template-columns:repeat(3,74px);gap:12px 20px}#teclas button{height:74px;border:0;border-radius:50%;background:var(--pan);font-size:28px;font-weight:500}#teclas button:active{background:var(--line)}#teclas .n{background:none;font-size:16px}#teclas button:disabled{opacity:.4}
+#sec{background:none;border:0;text-decoration:underline;margin-top:16px;color:var(--soft)}
+@media(max-height:640px){#tranca img{display:none}#teclas{grid-template-columns:repeat(3,62px);gap:8px 18px}#teclas button{height:62px}}
 </style></head><body>
+<div id="tranca" role="dialog" aria-modal="true" aria-labelledby="tt" hidden><img src="icons/icon-192.png" alt=""><h2 id="tt"></h2><p id="tp" class="soft" role="status"></p><div id="bolas" role="img" aria-label="0 de 6 números digitados"></div><div id="teclas"></div><button type="button" id="sec"></button></div>
 <div id="aviso" hidden>Para usar como app, toque em Compartilhar e em Adicionar à Tela de Início. Depois, abra sempre pelo ícone: os dados do ícone são separados dos do Safari. <button type="button" id="fechaAviso">Entendi</button></div>
 <main>
 <header class="top"><div class="in"><h1 id="tit">Acenda a sua casa em 2027</h1><p id="prox" class="soft">Preencha uma vez. Os valores ficam só neste aparelho.</p></div></header>
@@ -122,8 +129,8 @@ details{margin-top:30px}summary{font-size:20px;font-weight:600;min-height:44px;d
 <section class="band bar"><div class="in"><h2 id="tl">O plano mês a mês</h2><p class="soft" id="sl"></p><svg id="linha" role="img" aria-label="Patrimônio previsto mês a mês em 2027 e o seu patrimônio"></svg></div></section>
 <section class="band fim"><div class="in"><h2>O que falta, em pedaços menores</h2><p class="soft">Cada barra enche conforme o dinheiro entra. À direita, quanto falta em cada uma.</p><div id="fontes"></div>
 <details id="aj"><summary>Ajustes e backup</summary><form id="f1" style="display:block;margin-top:8px"><div class="campos" id="c1"></div><button class="btn p">Salvar ajustes</button> <span id="msj" class="soft" role="status"></span></form>
-<p class="soft" style="margin-top:26px">Apagar o ícone do app apaga os dados. Guarde um backup de vez em quando.</p>
-<div class="row"><button type="button" class="btn" id="exp">Exportar backup</button><button type="button" class="btn" id="imp2">Importar backup</button><span id="msb" class="soft" role="status"></span></div></details>
+<p class="soft" style="margin-top:26px">Apagar o ícone do app apaga os dados. Guarde um backup de vez em quando. O arquivo de backup não tem senha, então deixe-o em lugar seguro.</p>
+<div class="row"><button type="button" class="btn" id="exp">Exportar backup</button><button type="button" class="btn" id="imp2">Importar backup</button><button type="button" class="btn" id="troca">Trocar PIN</button><span id="msb" class="soft" role="status"></span></div></details>
 <p class="soft" style="margin-top:34px;font-size:14px">A linha do plano é uma simulação com o rendimento que você informou. O rendimento real pode ser maior, menor ou negativo. Análise educativa, não recomendação de investimento.</p></div></section>
 </div><input type="file" id="arq" accept=".json,application/json" hidden></main>
 <script>
@@ -138,8 +145,18 @@ const ap=i=>st.cfg.mes+(M[i][2]?st.cfg[M[i][2]]:0),nota=i=>M[i][2]&&st.cfg[M[i][
 const num=x=>{let t=String(x).replace(/[^\d.,]/g,'');t=t.includes(',')?t.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(t)?t.replace(/\./g,''):t;return parseFloat(t)};
 const valida=x=>{const c=x?.cfg;if(!c||!C.every(([k])=>Number.isFinite(c[k])&&c[k]>=0)||!(c.ini>0&&c.meta>0&&c.mes>0&&Number.isFinite(x.bal)&&x.bal>0))return null;
  const lim=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>/^([0-9]|1[01])$/.test(k)&&Number.isFinite(v)));return{v:1,cfg:Object.fromEntries(C.map(([k])=>[k,c[k]])),bal:x.bal,done:lim(x.done),hist:lim(x.hist)}};
-function salvar(){try{localStorage.setItem(CH,JSON.stringify(st));$('estado').textContent='Salvo neste aparelho.';return true}catch(e){$('estado').textContent='Não foi possível salvar neste aparelho.';return false}}
-try{st=valida(JSON.parse(localStorage.getItem(CH)))}catch(e){}
+// Com PIN, o localStorage guarda só {enc,it,sal,iv,ct}. O PIN nunca é gravado: ele gera a chave (PBKDF2)
+// e o AES-GCM só abre os dados se a chave estiver certa. A chave fica na memória até o app travar.
+let chave=null,trava=null,fila=Promise.resolve(true);
+const IT=600000,b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function gera(pin,sal,it){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+ return{sal,it,k:await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sal,iterations:it},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}}
+async function cifra(x,c){const iv=crypto.getRandomValues(new Uint8Array(12));return JSON.stringify({enc:1,it:c.it,sal:b64(c.sal),iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},c.k,new TextEncoder().encode(JSON.stringify(x))))})}
+async function decifra(g,c){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(g.iv)},c.k,un(g.ct))))}
+const bruto=()=>{try{return JSON.parse(localStorage.getItem(CH))}catch(e){return null}};
+function salvar(){if(!chave)return Promise.resolve(false);const x=JSON.parse(JSON.stringify(st)),c=chave;
+ return fila=fila.then(async()=>{localStorage.setItem(CH,await cifra(x,c));$('estado').textContent='Salvo neste aparelho, protegido pelo PIN.';return true}).catch(()=>{$('estado').textContent='Não foi possível salvar neste aparelho.';return false})}
+{const g=bruto();if(g&&!g.enc)st=valida(g)}
 navigator.storage?.persist?.().catch(()=>{});
 // desenho repetido
 let s='';for(let i=0;i<60;i++)s+=`<circle cx="${Math.floor(Math.abs(Math.sin(i*12.9898)*43758.5)%1*1200)}" cy="${Math.floor(Math.abs(Math.sin(i*78.233)*12543.1)%1*190+6)}" r="${i%4?1.3:2.2}" fill="#fff6df"/>`;$('estrelas').innerHTML=s;
@@ -188,22 +205,49 @@ const anota=()=>{const k=Object.keys(st.done).map(Number);if(k.length)st.hist[Ma
 const bot=()=>{$('previa').setAttribute('aria-pressed',prev);$('previa').textContent=prev?'Voltar para hoje':'Ver a casa toda acesa'};
 M.forEach((_,i)=>$('m'+i).onclick=()=>{if(feito(i)){st.bal=cent(st.bal-st.done[i]);delete st.done[i];delete st.hist[i]}else{st.done[i]=ap(i);st.bal=cent(st.bal+ap(i))}anota();prev=false;bot();ver();salvar()});
 $('previa').onclick=()=>{prev=!prev;bot();ver();if(prev)$('casa').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('fm').onsubmit=e=>{e.preventDefault();const v=num($('pat').value);if(!(v>0&&v<1e9)){$('msg').textContent='Digite um valor válido, com vírgula nos centavos.';return}st.bal=cent(v);anota();$('pat').blur();ver();$('msg').textContent=salvar()?'Patrimônio atualizado.':'Não foi possível salvar.'};
-$('f0').onsubmit=e=>{e.preventDefault();const{c,erro}=ler('c0');if(erro){$('msi').textContent=erro;$('msi').scrollIntoView({block:'center'});return}st={v:1,cfg:c,bal:c.ini,done:{},hist:{}};campos();ver();salvar();scrollTo(0,0)};
-$('f1').onsubmit=e=>{e.preventDefault();const{c,erro}=ler('c1');if(erro){$('msj').textContent=erro;return}
+$('fm').onsubmit=async e=>{e.preventDefault();const v=num($('pat').value);if(!(v>0&&v<1e9)){$('msg').textContent='Digite um valor válido, com vírgula nos centavos.';return}st.bal=cent(v);anota();$('pat').blur();ver();$('msg').textContent=await salvar()?'Patrimônio atualizado.':'Não foi possível salvar.'};
+$('f0').onsubmit=e=>{e.preventDefault();const{c,erro}=ler('c0');if(erro){$('msi').textContent=erro;$('msi').scrollIntoView({block:'center'});return}st={v:1,cfg:c,bal:c.ini,done:{},hist:{}};campos();ver();scrollTo(0,0);criar()};
+$('f1').onsubmit=async e=>{e.preventDefault();const{c,erro}=ler('c1');if(erro){$('msj').textContent=erro;return}
  const semAporte=!Object.keys(st.done).length&&st.bal===st.cfg.ini;st.cfg=c;if(semAporte)st.bal=c.ini;
- for(const i in st.done){const n=ap(i);st.bal=cent(st.bal+n-st.done[i]);st.done[i]=n}anota();ver();$('msj').textContent=salvar()?'Ajustes salvos.':'Não foi possível salvar.'};
+ for(const i in st.done){const n=ap(i);st.bal=cent(st.bal+n-st.done[i]);st.done[i]=n}anota();ver();$('msj').textContent=await salvar()?'Ajustes salvos.':'Não foi possível salvar.'};
 $('exp').onclick=async()=>{const n='minha-casa-2027-backup.json',f=new File([JSON.stringify(st,null,1)],n,{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});$('msb').textContent='Backup pronto.';return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$('msb').textContent='Backup baixado.'};
-let pend=null;const abre=()=>$('arq').click();$('imp1').onclick=abre;$('imp2').onclick=()=>{if(pend){st=pend;pend=null;$('imp2').textContent='Importar backup';campos();ver();$('msb').textContent=salvar()?'Backup importado.':'Não foi possível salvar.'}else abre()};
+let pend=null;const abre=()=>$('arq').click();$('imp1').onclick=abre;$('imp2').onclick=async()=>{if(pend){st=pend;pend=null;$('imp2').textContent='Importar backup';campos();ver();$('msb').textContent=await salvar()?'Backup importado.':'Não foi possível salvar.'}else abre()};
 $('arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let x=null;try{x=valida(JSON.parse(await f.text()))}catch(_){}
- const ms=st?$('msb'):$('msi');if(!x){ms.textContent='Este arquivo não é um backup deste app.';return}
+ if(trava==='abrir')return;const ms=st?$('msb'):$('msi');if(!x){ms.textContent='Este arquivo não é um backup deste app.';return}
  if(st){pend=x;$('imp2').textContent='Confirmar troca';ms.textContent='Isso substitui os dados de agora. Toque em Confirmar troca para continuar.';return}
- st=x;campos();ver();salvar();scrollTo(0,0)};
+ st=x;campos();ver();scrollTo(0,0);criar()};
 const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 if(!app&&/iPhone|iPad|Android/.test(navigator.userAgent))$('aviso').hidden=false;$('fechaAviso').onclick=()=>$('aviso').hidden=true;
-const ro=new ResizeObserver(linha);ro.observe($('linha'));if(st)campos();ver();
+// tela do PIN: trava = 'abrir' | 'criar' | 'repetir' | null
+let dig='',um='',ocupado=false,apagar=false,relogio=0;const CT=CH+':tentativas';
+$('bolas').innerHTML='<i></i>'.repeat(6);
+$('teclas').innerHTML=['1','2','3','4','5','6','7','8','9','','0','Apagar'].map(x=>x?`<button type="button" data-t="${x}"${x==='Apagar'?' class="n"':''}>${x}</button>`:'<span></span>').join('');
+const bolas=()=>{[...$('bolas').children].forEach((b,i)=>b.className=i<dig.length?'c':'');$('bolas').setAttribute('aria-label',dig.length+' de 6 números digitados')};
+const tent=()=>{try{const x=JSON.parse(localStorage.getItem(CT));return{n:+x.n||0,ate:+x.ate||0}}catch(e){return{n:0,ate:0}}};
+function tela(m,tit,txt,sec){trava=m;dig='';bolas();$('tt').textContent=tit;$('tp').textContent=txt;$('sec').textContent=sec||'';$('sec').hidden=!sec;$('tranca').hidden=false;document.querySelector('main').inert=true;$('aviso').inert=true;document.body.style.overflow='hidden'}
+function some(){trava=null;dig=um='';apagar=false;$('tranca').hidden=true;document.querySelector('main').inert=false;$('aviso').inert=false;document.body.style.overflow='';linha()}
+const criar=(txt)=>{um='';tela('criar','Crie um PIN de 6 números',txt||'O app vai pedir este PIN toda vez que abrir.',chave?'Cancelar':'')};
+function pedir(txt){st=null;chave=null;apagar=false;ver();$('ini').hidden=true;$('tit').textContent='Minha casa 2027';$('prox').textContent='';$('pat').value='';$('linha').innerHTML=$('fontes').innerHTML=$('sl').textContent='';C.forEach(([k])=>$('c1'+k).value='');M.forEach((_,i)=>$('v'+i).textContent='');document.querySelectorAll('.lz').forEach(g=>g.classList.remove('on'));tela('abrir','Digite o seu PIN',txt||'','Esqueci o PIN');espera()}
+function espera(){clearInterval(relogio);const f=()=>{const s=Math.ceil((tent().ate-Date.now())/1000),e=s>0&&trava==='abrir';$('teclas').querySelectorAll('button').forEach(b=>b.disabled=e);if(e)$('tp').textContent=`Muitas tentativas. Espere ${s>90?Math.ceil(s/60)+' minutos':s+' segundos'}.`;else{clearInterval(relogio);if($('tp').textContent.startsWith('Muitas'))$('tp').textContent=''}};f();if(tent().ate>Date.now())relogio=setInterval(f,1000)}
+async function pronto(){const p=dig;ocupado=true;try{
+ if(trava==='criar'){if(/^(\d)\1{5}$/.test(p)||'01234567890'.includes(p)||'09876543210'.includes(p))return criar('Esse PIN é fácil de adivinhar. Escolha outro.');um=p;return tela('repetir','Digite o PIN de novo','Guarde bem: sem ele, só um backup recupera os dados.','Voltar')}
+ if(trava==='repetir'){if(p!==um)return criar('Os dois não são iguais. Comece de novo.');$('tp').textContent='Protegendo os dados…';const ant=chave;chave=await gera(p,crypto.getRandomValues(new Uint8Array(16)),IT);if(await salvar()){localStorage.removeItem(CT);some()}else{chave=ant;criar('Não foi possível salvar. Tente de novo.')}return}
+ if(trava==='abrir'){if(tent().ate>Date.now())return espera();$('tp').textContent='Abrindo…';const g=bruto();let x=null,c=null;try{c=await gera(p,un(g.sal),g.it);x=valida(await decifra(g,c))}catch(e){}
+  if(x){localStorage.removeItem(CT);chave=c;st=x;campos();ver();some();return}
+  const n=tent().n+1;localStorage.setItem(CT,JSON.stringify({n,ate:n>=5?Date.now()+Math.min(3600,30*2**(n-5))*1000:0}));dig='';bolas();$('tp').textContent='PIN incorreto.';espera()}
+ }catch(e){dig='';bolas();$('tp').textContent='Algo deu errado. Tente de novo.'}finally{ocupado=false}}
+function tecla(x){if(!trava||ocupado||$('teclas').querySelector('button').disabled)return;if(x==='Apagar')dig=dig.slice(0,-1);else if(dig.length<6)dig+=x;bolas();if(dig.length===6){ocupado=true;setTimeout(pronto,80)}}
+$('teclas').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.t)};
+addEventListener('keydown',e=>{if(!trava)return;if(/^\d$/.test(e.key))tecla(e.key);else if(e.key==='Backspace')tecla('Apagar')});
+$('sec').onclick=()=>{if(ocupado)return;if(trava==='criar')return some();if(trava==='repetir')return criar();
+ if(!apagar){apagar=true;$('tp').textContent='Não dá para recuperar o PIN. Você pode apagar tudo e importar um backup.';$('sec').textContent='Apagar os dados e recomeçar';return}
+ localStorage.removeItem(CH);localStorage.removeItem(CT);clearInterval(relogio);$('teclas').querySelectorAll('button').forEach(b=>b.disabled=false);some();$('tit').textContent='Acenda a sua casa em 2027';$('prox').textContent='Preencha uma vez. Os valores ficam só neste aparelho.';ver()};
+$('troca').onclick=()=>criar('Digite o PIN novo.');
+// trava de novo quando o app fica mais de 15 segundos fora da tela
+let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=Date.now();return}if(saiu&&Date.now()-saiu>15000&&chave&&!ocupado){fila.then(()=>pedir())}saiu=0});
+const ro=new ResizeObserver(linha);ro.observe($('linha'));if(st)campos();ver();if(bruto()?.enc)pedir();else if(st)criar();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
