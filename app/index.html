@@ -56,6 +56,16 @@ html{background:#0c3440}body{-webkit-text-size-adjust:100%}button{-webkit-tap-hi
 details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::after{content:"Abrir";margin-left:auto;font-size:15px;font-weight:500;color:var(--luz)}details[open]>summary::after{content:"Fechar"}summary{font-size:20px;font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
 .fim{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
 #ini .in{max-width:760px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;background:var(--deep);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{background:none;border:0;min-height:54px;font-weight:600;color:var(--soft)}#nav [aria-pressed=true]{color:#17343a;background:var(--luz)}
+.com-nav{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 54px)}
+#cart>.band:first-child{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}#cart h2.g{font-size:clamp(28px,5vw,40px);line-height:1.1}
+.par{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:18px}.par>div{display:grid;gap:4px}.par i{display:flex;align-items:center;gap:8px;font-style:normal;font-size:15px}.par i b{display:block;height:15px;border-radius:4px;background:var(--luz);flex:none}.par i.al b{background:#5f8f97}.par i.neg b{background:var(--coral)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:20px}.kp b{display:block;font-size:24px;font-weight:600;line-height:1.2}
+.at{list-style:none;margin:8px 0 18px;padding:0}.at li{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;gap:12px;border-top:1px solid var(--line);padding:9px 0}.at span:last-child,.at b{text-align:right}.mais{color:#8fe8b4}.menos{color:var(--coral)}
+.pts{padding-left:20px;margin:12px 0 0;max-width:66ch}.pts li{margin-top:8px}
+#conf{background:var(--luz);color:#17343a}#conf .btn{border-color:#17343a}
+@media(max-width:560px){.par{grid-template-columns:104px minmax(0,1fr)}}
 #rb{display:flex;height:52px;border-radius:10px;overflow:hidden;margin-top:18px;background:#1b4f5b}#rb i{display:block;height:100%}#rb .a{background:var(--luz)}#rb .b{background:#6fd39a}
 h3{font-size:18px;font-weight:600;margin:26px 0 0}.vd{color:#8fe8b4}
 .top{background:var(--ceu,#0c3440);transition:background .6s}#tema{margin:0 0 14px}
@@ -76,7 +86,8 @@ h3{font-size:18px;font-weight:600;margin:26px 0 0}.vd{color:#8fe8b4}
 <div id="tranca" role="dialog" aria-modal="true" aria-labelledby="tt" hidden><img src="icons/icon-192.png" alt=""><h2 id="tt"></h2><p id="tp" class="soft" role="status"></p><div id="bolas" role="img" aria-label="0 de 6 números digitados"></div><div id="teclas"></div><button type="button" id="sec"></button></div>
 <div id="aviso" hidden>Para usar como app, toque em Compartilhar e em Adicionar à Tela de Início. Depois, abra sempre pelo ícone: os dados do ícone são separados dos do Safari. <button type="button" id="fechaAviso">Entendi</button></div>
 <main>
-<header class="top"><div class="in"><h1 id="tit">Acenda a sua casa</h1><p id="prox" class="soft">Preencha uma vez. Os valores ficam só neste aparelho.</p></div></header>
+<section class="band" id="conf" hidden><div class="in"><h2>Os dados daqui e da nuvem são diferentes</h2><p>Escolha quais ficam. Os outros serão substituídos.</p><div class="row"><button type="button" class="btn" id="cfA">Ficar com os deste aparelho</button><button type="button" class="btn" id="cfN">Ficar com os da nuvem</button></div></div></section>
+<header class="top"><div class="in"><h1 id="tit">Acenda a sua casa</h1><p id="prox" class="soft">Seus valores ficam protegidos pelo PIN neste aparelho.</p></div></header>
 <svg id="casa" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Casa de luxo com piscina; cada aporte completa uma parte da cena">
 <defs>
 <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3440" id="s0"/><stop offset=".5" stop-color="#2f6b74" id="s1"/><stop offset=".8" stop-color="#e98d70" id="s2"/><stop offset="1" stop-color="#ffc08f" id="s3"/></linearGradient>
@@ -128,7 +139,7 @@ h3{font-size:18px;font-weight:600;margin:26px 0 0}.vd{color:#8fe8b4}
 <g class="lz" data-m="11"><path d="M782 268q14 14 28 0t28 0 28 0 28 0" stroke="#5a3a2c" stroke-width="1.5" fill="none"/><g id="varal"></g><path d="M812 330v-14h52v14M838 316v-14" stroke="#fffaf2" stroke-width="4" fill="none"/></g>
 <g id="frente"></g><g id="fogos" class="lz"></g>
 </svg>
-<section class="band bar" id="ini" hidden><div class="in"><h2>Comece com os seus números</h2><p class="soft">Se você recebeu um arquivo de dados, importe e pule o preenchimento.</p>
+<section class="band bar" id="ini" hidden><div class="in"><details style="margin:0 0 26px"><summary>Já uso em outro aparelho</summary><p class="soft">Entre para trazer seus dados da nuvem.</p><form id="lg0"><label for="em0">E-mail<input id="em0" type="email" autocomplete="username" autocapitalize="none" inputmode="email"></label><label for="sn0">Senha<input id="sn0" type="password" autocomplete="current-password"></label><button class="btn p">Entrar</button><span id="ml0" class="soft" role="status"></span></form></details><h2>Comece com os seus números</h2><p class="soft">Se você recebeu um arquivo de dados, importe e pule o preenchimento.</p>
 <div class="row"><button type="button" class="btn" id="imp1">Importar arquivo</button><span id="msi" role="status" class="soft"></span></div><form id="f0" style="display:block"><div class="campos" id="c0"></div><button class="btn p">Começar</button></form></div></section>
 <div id="painel" hidden>
 <section class="band bar"><div class="in"><h2 id="tema"></h2><div id="anos" role="group" aria-label="Escolha o ano"></div><div class="trilho" role="img" id="trilho"><div id="cheio"></div></div>
@@ -148,11 +159,15 @@ h3{font-size:18px;font-weight:600;margin:26px 0 0}.vd{color:#8fe8b4}
 <details id="dp" style="margin-top:0"><summary>Patrimônio no fim do ano</summary><p class="soft">Não mexe na barra. Preencha no fim do ano com o valor do Investidor10.</p>
 <form id="fm"><label for="pat">Patrimônio hoje<input id="pat" inputmode="decimal" autocomplete="off"></label><button class="btn p">Guardar</button><span id="msg" class="soft" role="status"></span></form>
 <p class="grande" id="esp"></p><p class="soft" id="cmp"></p></details>
+<details id="nv"><summary>Nuvem</summary><p class="soft">Guarda uma cópia dos seus dados e mantém os aparelhos iguais. Sem entrar, tudo fica só aqui.</p><div id="nf"><form id="lg1"><label for="em1">E-mail<input id="em1" type="email" autocomplete="username" autocapitalize="none" inputmode="email"></label><label for="sn1">Senha<input id="sn1" type="password" autocomplete="current-password"></label><button class="btn p">Entrar</button><span id="ml1" class="soft" role="status"></span></form></div><div id="nd" hidden><p id="nq" style="margin-top:14px;font-weight:600"></p><p id="ns" class="soft" role="status"></p><div class="row"><button type="button" class="btn" id="syn">Sincronizar agora</button><button type="button" class="btn" id="sai">Sair da nuvem</button></div></div></details>
 <details id="aj"><summary>Ajustes e backup</summary><form id="f1" style="display:block;margin-top:8px"><p id="ja" style="font-weight:600"></p><div class="campos" id="c1"></div><button class="btn p">Salvar ajustes</button> <span id="msj" class="soft" role="status"></span></form>
 <p class="soft" style="margin-top:26px">Apagar o ícone do app apaga os dados. Guarde um backup de vez em quando. O arquivo de backup não tem senha, então deixe-o em lugar seguro.</p>
 <div class="row"><button type="button" class="btn" id="exp">Exportar backup</button><button type="button" class="btn" id="imp2">Importar backup</button><button type="button" class="btn" id="troca">Trocar PIN</button><span id="msb" class="soft" role="status"></span></div></details>
 <p class="soft" style="margin-top:34px;font-size:14px">O patrimônio esperado é uma simulação com o rendimento que você informou. O rendimento real pode ser maior, menor ou negativo. Análise educativa, não recomendação de investimento.</p></div></section>
-</div><input type="file" id="arq" accept=".json,application/json" hidden></main>
+</div><div id="cart" hidden><section class="band"><div class="in"><h2 class="g" id="kt"></h2><p class="soft" id="ks"></p>
+<div class="row"><label for="km" id="kl">Mês<select id="km"></select></label><button type="button" class="btn" id="kv" aria-pressed="false">Mostrar valores</button></div><div id="k1"></div></div></section><div id="k2"></div>
+<section class="band bar fim"><div class="in"><h2>Relatório do mês</h2><p class="soft">Peça o relatório à Clair com o Investidor10 aberto e importe aqui o arquivo que ela mandar.</p><div class="row"><button type="button" class="btn p" id="ki">Importar relatório</button><button type="button" class="btn" id="kx">Apagar este mês</button><span id="kr" class="soft" role="status"></span></div></div></section></div>
+<input type="file" id="arqR" accept=".json,application/json" hidden><input type="file" id="arq" accept=".json,application/json" hidden></main><nav id="nav" aria-label="Seções" hidden><button type="button" data-a="casa">Casa</button><button type="button" data-a="cart">Carteira</button></nav>
 <script>
 {
 const $=s=>document.getElementById(s),CH='minha-casa-2027';
@@ -184,9 +199,14 @@ async function gera(pin,sal,it){const m=await crypto.subtle.importKey('raw',new 
 async function cifra(x,c){const iv=crypto.getRandomValues(new Uint8Array(12));return JSON.stringify({enc:1,it:c.it,sal:b64(c.sal),iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},c.k,new TextEncoder().encode(JSON.stringify(x))))})}
 async function decifra(g,c){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(g.iv)},c.k,un(g.ct))))}
 const bruto=()=>{try{return JSON.parse(localStorage.getItem(CH))}catch(e){return null}};
-function salvar(){if(!chave)return Promise.resolve(false);const x=JSON.parse(JSON.stringify(st)),c=chave;
+// campos que só existem no aparelho: sess (login), ver (versão da nuvem), sujo, relP (a enviar), relD (a apagar)
+const nucleo=s=>({v:2,corr:s.corr,taxa:s.taxa,tes:s.tes,ini:s.ini,anos:s.anos});
+function carrega(x){const n=valida(x);if(!n)return null;n.rel={};for(const[k,v]of Object.entries(x.rel||{})){const q=relOk(v);if(q&&q.mes===k)n.rel[k]=q}
+ if(x.sess?.rt&&x.sess.uid)n.sess={rt:String(x.sess.rt),uid:String(x.sess.uid),em:String(x.sess.em||'')};n.ver=typeof x.ver==='string'?x.ver:null;n.sujo=!!x.sujo;const ms=a=>(Array.isArray(a)?a:[]).filter(m=>/^\d{4}-\d\d$/.test(m));n.relP=ms(x.relP);n.relD=ms(x.relD);return n}
+const local=()=>({rel:{},ver:null,sujo:true,relP:[],relD:[]});
+function salvar(mudou=true){if(!chave)return Promise.resolve(false);if(mudou){st.sujo=true;agenda()}const x=JSON.parse(JSON.stringify(st)),c=chave;
  return fila=fila.then(async()=>{localStorage.setItem(CH,await cifra(x,c));$('estado').textContent='Salvo neste aparelho, protegido pelo PIN.';return true}).catch(()=>{$('estado').textContent='Não foi possível salvar neste aparelho.';return false})}
-{const g=bruto();if(g&&!g.enc)st=valida(g)}
+
 navigator.storage?.persist?.().catch(()=>{});
 // desenho repetido
 let s='';for(let i=0;i<60;i++)s+=`<circle cx="${Math.floor(Math.abs(Math.sin(i*12.9898)*43758.5)%1*1200)}" cy="${Math.floor(Math.abs(Math.sin(i*78.233)*12543.1)%1*190+6)}" r="${i%4?1.3:2.2}" fill="#fff6df"/>`;$('estrelas').innerHTML=s;
@@ -296,7 +316,8 @@ function patr(){const a=st.anos[ano],e=esperado(ano),q=ano===Y1?`agosto de ${ano
  if(!st.ini){$('esp').textContent='';$('cmp').textContent='Para ver o valor esperado, preencha o patrimônio de partida em Ajustes e backup.';return}
  $('esp').textContent=`Esperado para ${q}: ${R(e)}`;const dif=a.pat-e;
  $('cmp').textContent=!(a.pat>=0)?'O cálculo soma o patrimônio de partida, os aportes do plano e o rendimento estimado.':!fechou(ano)?`Guardado em ${a.em.split('-').reverse().join('/')}. A comparação aparece quando você preencher no fim do período.`:Math.abs(dif)<1?'Você terminou o período no valor esperado.':`Você terminou o período ${R(dif)} ${dif>0?'acima':'abaixo'} do esperado. Os próximos anos partem do valor real.`}
-function ver(){$('ini').hidden=!!st;$('painel').hidden=!st;if(!st)return;monta();
+let aba='casa';
+function ver(){const k=!!st&&aba==='cart';$('ini').hidden=!!st;$('painel').hidden=!st||k;$('cart').hidden=!k;document.querySelector('.top').hidden=k;$('casa').style.display=k?'none':'';$('nav').hidden=!st;document.body.classList.toggle('com-nav',!!st);$('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===aba));if(!st)return;telaNuvem();if(k)return carteira();monta();
  const T=meta(ano),J=junto(ano),falta=T-J,p=J/T*100,n=nm(ano),pr=M.findIndex((_,i)=>i<n&&!feito(i)),X=st.anos[ano].ext,xs=exs(ano),fim=falta<=0;
  $('tit').textContent=!fim?`Faltam ${R(falta)} para juntar em ${ano}`:falta<0?`${ano} superado em ${R(falta)}`:`${ano} completo: ${R(T)} juntados`;
  $('prox').textContent=pr<0?(fim?(ano<Y1?`Tudo pronto. Em ${ano+1}: ${TEMA[ano+1].t.toLowerCase()}.`:'Tudo pronto. A casa é sua.'):'Todos os meses feitos.'):`${fim?'Meta batida, e ainda dá para completar a cena':'A seguir: '+item(pr)}. ${fim?'A seguir: '+item(pr)+'.':`Chega com o aporte de ${M[pr][0].toLowerCase()}, de ${R(ap(pr))}.`}`;
@@ -322,47 +343,120 @@ $('anos').onclick=e=>{const b=e.target.closest('button');if(!b)return;ano=+b.dat
 M.forEach((_,i)=>$('m'+i).onclick=()=>{const a=st.anos[ano];a.done=a.done.includes(i)?a.done.filter(x=>x!==i):[...a.done,i];prev=false;bot();ver();salvar()});
 $('previa').onclick=()=>{prev=!prev;bot();ver();if(prev)$('casa').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('fm').onsubmit=async e=>{e.preventDefault();const x=$('pat').value.trim(),v=num(x),a=st.anos[ano];if(x&&!ok(v)){$('msg').textContent='Digite um valor, com vírgula nos centavos.';return}if(x){a.pat=cent(v);a.em=hojeISO()}else{delete a.pat;delete a.em}$('pat').blur();ver();$('msg').textContent=await salvar()?'Guardado.':'Não foi possível salvar.'};
-$('f0').onsubmit=e=>{e.preventDefault();const{c,erro}=ler('c0');if(erro){$('msi').textContent=erro;$('msi').scrollIntoView({block:'center'});return}st=novo(c);campos();ver();scrollTo(0,0);criar()};
+$('f0').onsubmit=e=>{e.preventDefault();const{c,erro}=ler('c0');if(erro){$('msi').textContent=erro;$('msi').scrollIntoView({block:'center'});return}st=Object.assign(novo(c),local(),pre?{sess:pre}:{});pre=null;campos();ver();scrollTo(0,0);criar()};
 $('f1').onsubmit=async e=>{e.preventDefault();const{c,erro}=ler('c1');if(erro){$('msj').textContent=erro;return}
  const a=st.anos[ano];for(const[k]of K)if(!(k==='dec'&&ano===Y1)&&c[k]!==val(ano,k))a[k]=c[k];for(const[k]of G)st[k]=c[k];campos();ver();$('msj').textContent=await salvar()?'Ajustes salvos.':'Não foi possível salvar.'};
-$('exp').onclick=async()=>{const n='minha-casa-backup.json',f=new File([JSON.stringify(st,null,1)],n,{type:'application/json'});
+$('exp').onclick=async()=>{const n='minha-casa-backup.json',f=new File([JSON.stringify({...nucleo(st),rel:st.rel},null,1)],n,{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});$('msb').textContent='Backup pronto.';return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$('msb').textContent='Backup baixado.'};
-let pend=null;const abre=()=>$('arq').click();$('imp1').onclick=abre;$('imp2').onclick=async()=>{if(pend){st=pend;pend=null;$('imp2').textContent='Importar backup';campos();ver();$('msb').textContent=await salvar()?'Backup importado.':'Não foi possível salvar.'}else abre()};
-$('arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let x=null;try{x=valida(JSON.parse(await f.text()))}catch(_){}
+let pend=null;const abre=()=>$('arq').click();$('imp1').onclick=abre;$('imp2').onclick=async()=>{if(pend){const s=st;st=Object.assign(pend,{sess:s.sess,ver:s.ver,sujo:true,relD:[],relP:Object.keys(pend.rel)});st.rel={...s.rel,...pend.rel};pend=null;$('imp2').textContent='Importar backup';campos();ver();$('msb').textContent=await salvar()?'Backup importado.':'Não foi possível salvar.'}else abre()};
+$('arq').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let x=null;try{x=carrega(JSON.parse(await f.text()))}catch(_){}if(x)Object.assign(x,{sess:undefined,ver:null,sujo:true,relD:[],relP:Object.keys(x.rel)});
  if(trava==='abrir')return;const ms=st?$('msb'):$('msi');if(!x){ms.textContent='Este arquivo não é um backup deste app.';return}
  if(st){pend=x;$('imp2').textContent='Confirmar troca';ms.textContent='Isso substitui os dados de agora. Toque em Confirmar troca para continuar.';return}
- st=x;campos();ver();scrollTo(0,0);criar()};
+ st=x;if(pre){st.sess=pre;pre=null}campos();ver();scrollTo(0,0);criar()};
 const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 if(!app&&/iPhone|iPad|Android/.test(navigator.userAgent))$('aviso').hidden=false;$('fechaAviso').onclick=()=>$('aviso').hidden=true;
+// ---- relatório da carteira ----
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fin=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<1e9;
+function relOk(x){if(x?.tipo!=='relatorio-carteira'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(x.mes)||!/^\d{4}-\d\d-\d\d$/.test(x.data)||!fin(x.total)||x.total<=0||!Array.isArray(x.classes)||!x.classes.length||!x.classes.every(c=>c&&c.n&&fin(c.v)&&fin(c.alvo)))return null;
+ const q={tipo:x.tipo,v:1,mes:x.mes,data:x.data,total:x.total,classes:x.classes.slice(0,20).map(c=>({n:String(c.n),v:c.v,alvo:c.alvo}))};
+ for(const k of['investido','ganho','prov12','provTotal','rentMes','rentAno','rent12','cdi12','ipca12','selic'])if(fin(x[k]))q[k]=x[k];
+ q.ativos=(Array.isArray(x.ativos)?x.ativos:[]).filter(a=>a&&a.n&&a.c&&fin(a.v)).slice(0,200).map(a=>({n:String(a.n),c:String(a.c),v:a.v,...(fin(a.var)?{var:a.var}:{})}));
+ for(const k of['pontos','fontes'])q[k]=(Array.isArray(x[k])?x[k]:[]).slice(0,30).map(String);return q}
+let mesR=null,verV=false;const MN=M.map(m=>m[0].toLowerCase()),nomeM=m=>`${MN[+m.slice(5)-1]} de ${m.slice(0,4)}`,pct=(v,d=1)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d})+'%',sin=(v,d=1)=>(v>0?'+':v<0?'−':'')+pct(Math.abs(v),d);
+const din=v=>verV?(v<0?'−':'')+R(v):'R$\u00a0•••';
+function carteira(){const ms=Object.keys(st.rel).sort().reverse();if(!st.rel[mesR])mesR=ms[0]||null;const q=st.rel[mesR];$('kl').hidden=$('kv').hidden=$('kx').hidden=!q;$('k1').innerHTML=$('k2').innerHTML='';
+ if(!q){$('kt').textContent='Sua carteira, mês a mês';$('ks').textContent='Nenhum relatório por aqui ainda.';return}
+ $('km').innerHTML=ms.map(m=>`<option value="${m}"${m===mesR?' selected':''}>${nomeM(m)}</option>`).join('');$('kv').textContent=verV?'Esconder valores':'Mostrar valores';$('kv').setAttribute('aria-pressed',verV);
+ const C=q.classes.map(c=>({...c,p:c.v/q.total*100})).map(c=>({...c,d:c.p-c.alvo})),lo=[...C].sort((a,b)=>a.d-b.d)[0];
+ $('kt').textContent=lo.d<-1?`${lo.n} está ${Math.round(-lo.d)} ${Math.round(-lo.d)===1?'ponto':'pontos'} abaixo do alvo`:'A carteira está perto do alvo';$('ks').textContent=`Posição de ${q.data.split('-').reverse().join('/')}.`;
+ const ant=ms[ms.indexOf(mesR)+1],k=(n,v)=>`<div><b>${v}</b><span class="soft">${n}</span></div>`;
+ $('k1').innerHTML=`<div class="kp">${k('Patrimônio',din(q.total))}${ant?k('desde '+nomeM(ant),verV?(q.total<st.rel[ant].total?'− ':'+ ')+R(q.total-st.rel[ant].total):sin((q.total/st.rel[ant].total-1)*100)):''}${'ganho'in q?k('Ganho de capital',din(q.ganho)):''}${'prov12'in q?k('Proventos em 12 meses',din(q.prov12)):''}</div>`;
+ const mx=Math.max(...C.map(c=>Math.max(c.p,c.alvo))),bx=(v,m,cl='',tx=pct(v))=>`<i class="${cl}"><b style="width:${Math.max(.5,Math.abs(v)/m*72)}%"></b>${tx}</i>`,sec=(b,h,c)=>`<section class="band${b?' bar':''}"><div class="in"><h2>${h}</h2>${c}</div></section>`;
+ let o=sec(1,'Alocação atual e alvo',`<p class="soft">Em amarelo, o que você tem. Em cinza, o seu alvo.</p>`+C.map(c=>`<div class="par"><span>${esc(c.n)}</span><div>${bx(c.p,mx)}${bx(c.alvo,mx,'al')}</div></div>`).join(''));
+ if('rent12'in q){const L=[['Carteira',q.rent12],['CDI',q.cdi12],['Inflação',q.ipca12]].filter(l=>fin(l[1])),m=Math.max(...L.map(l=>Math.abs(l[1])))||1;
+  o+=sec(0,fin(q.cdi12)?(q.rent12>=q.cdi12?'A carteira rendeu mais que o CDI':'A carteira rendeu menos que o CDI'):'Rentabilidade',`<p class="soft">Nos últimos 12 meses.${'rentMes'in q?` No mês: ${sin(q.rentMes,2)}.`:''}${'rentAno'in q?` No ano: ${sin(q.rentAno,2)}.`:''}</p>`+L.map(([n,v])=>`<div class="par"><span>${n}</span><div>${bx(v,m,v<0?'neg':n==='Carteira'?'':'al',sin(v,2))}</div></div>`).join(''))}
+ if(ms.length>1){const H=[...ms].reverse().slice(-12),m=Math.max(...H.map(x=>st.rel[x].total));o+=sec(1,'Evolução',H.map(x=>`<div class="par"><span>${MN[+x.slice(5)-1].slice(0,3)}/${x.slice(2,4)}</span><div>${bx(st.rel[x].total,m,x===mesR?'':'al',din(st.rel[x].total))}</div></div>`).join(''))}
+ if(q.pontos.length)o+=sec(ms.length<2,'Pontos de atenção',`<ul class="pts">${q.pontos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
+ if(q.ativos.length)o+=sec(ms.length>1,'Ativos',`<p class="soft">Peso na carteira e variação sobre o preço médio.</p>`+C.map(c=>{const A=q.ativos.filter(a=>a.c===c.n).sort((a,b)=>b.v-a.v);return A.length?`<h3>${esc(c.n)}</h3><ul class="at">${A.map(a=>`<li><span>${esc(a.n)}</span><b>${verV?R(a.v):pct(a.v/q.total*100)}</b><span class="${a.var<0?'menos':'mais'}">${fin(a.var)?sin(a.var):''}</span></li>`).join('')}</ul>`:''}).join('')+(q.fontes.length?`<p class="soft" style="font-size:14px">Fontes: ${q.fontes.map(esc).join('; ')}. Análise educativa, não recomendação de investimento.</p>`:''));
+ $('k2').innerHTML=o}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.a===aba)return;aba=b.dataset.a;$('kr').textContent='';cX();ver();scrollTo(0,0)};
+$('km').onchange=e=>{mesR=e.target.value;cX();carteira()};$('kv').onclick=()=>{verV=!verV;carteira()};
+$('ki').onclick=()=>$('arqR').click();
+$('arqR').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let q=null;try{q=relOk(JSON.parse(await f.text()))}catch(_){}if(!st||trava)return;if(!q){$('kr').textContent='Este arquivo não é um relatório da carteira.';return}
+ const tinha=!!st.rel[q.mes];st.rel[q.mes]=q;st.relP=[...new Set([...st.relP,q.mes])];st.relD=st.relD.filter(m=>m!==q.mes);mesR=q.mes;carteira();$('kr').textContent=await salvar(false)?`Relatório de ${nomeM(q.mes)} ${tinha?'substituído':'guardado'}.`:'Não foi possível salvar.';agenda();scrollTo(0,0)};
+let kxc=false;function cX(){kxc=false;$('kx').textContent='Apagar este mês'}
+$('kx').onclick=async()=>{if(!kxc){kxc=true;$('kx').textContent='Confirmar: apagar '+nomeM(mesR);return}cX();const m=mesR;delete st.rel[m];st.relP=st.relP.filter(x=>x!==m);st.relD=[...new Set([...st.relD,m])];carteira();$('kr').textContent=await salvar(false)?'Relatório apagado.':'Não foi possível salvar.';agenda()};
+
+// ---- nuvem (Firebase, por REST) ----
+// A apiKey é pública por natureza: ela identifica o projeto. Quem protege os dados são o login e firestore.rules.
+// A senha nunca é guardada; o token de sessão fica dentro dos dados cifrados pelo PIN.
+const FB={k:'AIzaSyDIvSrGop_prpz7SHkYSvKgPh-KxBe-dco',p:'investment-dream'};
+let tok=null,pre=null,relg=0,corre=false,outra=false,confl=null;
+const ERR={INVALID_LOGIN_CREDENTIALS:'E-mail ou senha incorretos.',INVALID_PASSWORD:'E-mail ou senha incorretos.',EMAIL_NOT_FOUND:'E-mail ou senha incorretos.',INVALID_EMAIL:'Confira o e-mail.',USER_DISABLED:'Este usuário foi desativado no Firebase.',TOO_MANY_ATTEMPTS_TRY_LATER:'Muitas tentativas. Espere alguns minutos.',CONFIGURATION_NOT_FOUND:'O login ainda não foi ativado no Firebase.',OPERATION_NOT_ALLOWED:'Ative E-mail/senha no Authentication do Firebase.',PASSWORD_LOGIN_DISABLED:'Ative E-mail/senha no Authentication do Firebase.'};
+class Nv extends Error{constructor(m,c){super(m);this.c=c}}
+async function pede(u,o){let x;try{x=await fetch(u,o)}catch(e){throw new Nv('Sem conexão com a nuvem. Os dados estão salvos aqui.','rede')}const j=await x.json().catch(()=>({}));if(x.ok)return j;const m=String(j.error?.message||''),s=j.error?.status||'';throw new Nv(ERR[m.split(' ')[0]]||m||'Erro '+x.status,x.status===404?(/database/i.test(m)?'sembanco':'404'):s||m.split(' ')[0])}
+const post=(u,b)=>pede(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+async function entra(em,sn){const j=await post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.k,{email:em,password:sn,returnSecureToken:true});tok={id:j.idToken,ate:Date.now()+(+j.expiresIn-120)*1000,uid:j.localId};return{rt:j.refreshToken,uid:j.localId,em:j.email}}
+async function ficha(se){if(tok&&tok.uid===se.uid&&tok.ate>Date.now())return tok.id;let j;try{j=await post('https://securetoken.googleapis.com/v1/token?key='+FB.k,{grant_type:'refresh_token',refresh_token:se.rt})}catch(e){if(e.c!=='rede'&&/TOKEN|USER/.test(e.c+e.message))throw new Nv('Sua sessão terminou. Entre de novo.','sessao');throw e}se.rt=j.refresh_token;tok={id:j.id_token,ate:Date.now()+(+j.expires_in-120)*1000,uid:j.user_id};return tok.id}
+const fs=async(se,c,o={})=>{try{return await pede(`https://firestore.googleapis.com/v1/projects/${FB.p}/databases/(default)/documents/usuarios/${se.uid}/${c}`,{...o,headers:{Authorization:'Bearer '+await ficha(se),'Content-Type':'application/json'}})}catch(e){if(e.c==='PERMISSION_DENIED')throw new Nv('O banco recusou o acesso. Confira as regras do Firestore.','regra');if(e.c==='sembanco')throw new Nv('Crie o banco Firestore no console do Firebase.','sembanco');throw e}};
+const corpo=x=>JSON.stringify({fields:{json:{stringValue:JSON.stringify(x)}}}),abre1=d=>{try{return JSON.parse(d.fields.json.stringValue)}catch(e){return null}};
+const le=async se=>{try{const d=await fs(se,'app/estado');return{ver:d.updateTime,x:valida(abre1(d))}}catch(e){if(e.c==='404')return null;throw e}};
+async function leRel(se){const o={};let pg='';do{const j=await fs(se,'relatorios?pageSize=100'+(pg?'&pageToken='+encodeURIComponent(pg):''));for(const d of j.documents||[]){const q=relOk(abre1(d));if(q)o[q.mes]=q}pg=j.nextPageToken||''}while(pg);return o}
+const aviso=m=>{$('ns').textContent=m};
+function telaNuvem(){const s=st?.sess;$('nf').hidden=!!s;$('nd').hidden=!s;$('nq').textContent=s?`Conectado como ${s.em}`:''}
+function agenda(){if(!st?.sess)return;clearTimeout(relg);relg=setTimeout(sincroniza,1500)}
+async function sincroniza(){if(!st?.sess||!chave||confl)return;if(corre){outra=true;return}corre=true;const s=st,se=s.sess,vivo=()=>st===s&&s.sess===se&&chave;aviso('Sincronizando…');
+ try{const r=await le(se);if(!vivo())return;
+  if(r&&!r.x)throw new Nv('Os dados da nuvem não puderam ser lidos. Atualize o app.','formato');
+  if(r&&r.ver!==s.ver){if(s.sujo&&JSON.stringify(r.x)!==JSON.stringify(valida(nucleo(s)))){confl=r;$('conf').hidden=false;aviso('Escolha quais dados ficam, no topo da página.');scrollTo(0,0);return}Object.assign(s,nucleo(r.x));s.ver=r.ver;s.sujo=false;campos();ver()}
+  else if(s.sujo||!r){s.sujo=false;const d=await fs(se,'app/estado?'+(r?'currentDocument.updateTime='+encodeURIComponent(r.ver):'currentDocument.exists=false'),{method:'PATCH',body:corpo(nucleo(s))}).catch(e=>{s.sujo=true;throw e});if(!vivo())return;s.ver=d.updateTime}
+  for(const m of[...s.relD]){await fs(se,'relatorios/'+m,{method:'DELETE'});if(!vivo())return;s.relD=s.relD.filter(x=>x!==m)}
+  for(const m of[...s.relP]){const q=s.rel[m];if(q)await fs(se,'relatorios/'+m,{method:'PATCH',body:corpo(q)});if(!vivo())return;if(s.rel[m]===q)s.relP=s.relP.filter(x=>x!==m)}
+  const n=await leRel(se);if(!vivo())return;for(const m of s.relP)if(s.rel[m])n[m]=s.rel[m];for(const m of s.relD)delete n[m];
+  if(JSON.stringify(n)!==JSON.stringify(s.rel)){s.rel=n;if(aba==='cart')carteira()}
+  await salvar(false);aviso(`Sincronizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`)
+ }catch(e){if(vivo()){if(e.c==='sessao'){delete s.sess;telaNuvem();$('ml1').textContent=e.message}else if(['FAILED_PRECONDITION','ALREADY_EXISTS','ABORTED'].includes(e.c)){outra=true}else aviso(e.message);await salvar(false)}}
+ finally{corre=false;if(outra){outra=false;agenda()}}}
+$('cfA').onclick=()=>{if(!confl)return;st.ver=confl.ver;st.sujo=true;confl=null;$('conf').hidden=true;salvar();sincroniza()};
+$('cfN').onclick=()=>{if(!confl)return;Object.assign(st,nucleo(confl.x));st.ver=confl.ver;st.sujo=false;confl=null;$('conf').hidden=true;campos();ver();salvar(false).then(sincroniza)};
+for(const i of['0','1'])$('lg'+i).onsubmit=async e=>{e.preventDefault();const em=$('em'+i).value.trim(),sn=$('sn'+i).value,ms=$('ml'+i),b=e.target.querySelector('button');if(!em||!sn){ms.textContent='Preencha e-mail e senha.';return}b.disabled=true;ms.textContent='Entrando…';
+ try{const se=await entra(em,sn);$('sn'+i).value='';if(st){if(trava)return;if(st.sess?.uid!==se.uid)st.ver=null;st.sess=se;ms.textContent='';telaNuvem();await salvar(false);sincroniza();return}
+  const q=await le(se);if(st||trava)return;if(!q||!q.x){pre=se;ms.textContent='Você entrou, mas ainda não há dados na nuvem. Preencha abaixo para começar.';return}
+  const n=Object.assign(q.x,local(),{sess:se,ver:q.ver,sujo:false,rel:await leRel(se)});if(st||trava)return;st=n;ms.textContent='';campos();ver();scrollTo(0,0);criar()
+ }catch(x){ms.textContent=x.message}finally{b.disabled=false}};
+$('syn').onclick=()=>sincroniza();
+$('sai').onclick=async()=>{delete st.sess;st.ver=null;st.sujo=true;tok=null;confl=null;$('conf').hidden=true;st.relP=Object.keys(st.rel);st.relD=[];telaNuvem();$('ml1').textContent=await salvar(false)?'Você saiu. Os dados continuam neste aparelho.':'Não foi possível salvar.'};
+addEventListener('online',()=>sincroniza());
+
 // tela do PIN: trava = 'abrir' | 'criar' | 'repetir' | null
 let dig='',um='',ocupado=false,apagar=false,relogio=0;const CT=CH+':tentativas';
 $('bolas').innerHTML='<i></i>'.repeat(6);
 $('teclas').innerHTML=['1','2','3','4','5','6','7','8','9','','0','Apagar'].map(x=>x?`<button type="button" data-t="${x}"${x==='Apagar'?' class="n"':''}>${x}</button>`:'<span></span>').join('');
 const bolas=()=>{[...$('bolas').children].forEach((b,i)=>b.className=i<dig.length?'c':'');$('bolas').setAttribute('aria-label',dig.length+' de 6 números digitados')};
 const tent=()=>{try{const x=JSON.parse(localStorage.getItem(CT));return{n:+x.n||0,ate:+x.ate||0}}catch(e){return{n:0,ate:0}}};
-function tela(m,tit,txt,sec){trava=m;dig='';bolas();$('tt').textContent=tit;$('tp').textContent=txt;$('sec').textContent=sec||'';$('sec').hidden=!sec;$('tranca').hidden=false;document.querySelector('main').inert=true;$('aviso').inert=true;document.body.style.overflow='hidden'}
-function some(){trava=null;dig=um='';apagar=false;$('tranca').hidden=true;document.querySelector('main').inert=false;$('aviso').inert=false;document.body.style.overflow='';linha()}
+function tela(m,tit,txt,sec){trava=m;dig='';bolas();$('tt').textContent=tit;$('tp').textContent=txt;$('sec').textContent=sec||'';$('sec').hidden=!sec;$('tranca').hidden=false;document.querySelector('main').inert=true;$('nav').inert=true;$('aviso').inert=true;document.body.style.overflow='hidden'}
+function some(){trava=null;dig=um='';apagar=false;$('tranca').hidden=true;document.querySelector('main').inert=false;$('nav').inert=false;$('aviso').inert=false;document.body.style.overflow='';linha()}
 const criar=(txt)=>{um='';tela('criar','Crie um PIN de 6 números',txt||'O app vai pedir este PIN toda vez que abrir.',chave?'Cancelar':'')};
-function pedir(txt){st=null;chave=null;apagar=false;ver();$('ini').hidden=true;$('tit').textContent='Minha casa';$('prox').textContent='';$('pat').value='';$('rr').value='';for(const i of['rt','rs','rb','rv','rp','rh','rf','ouro','lx','linha','fontes','metas','anos','esp','cmp','tl','sf','falta','pct'])$(i).innerHTML='';C.forEach(([k])=>$('c1'+k).value='');M.forEach((_,i)=>$('v'+i).textContent='');$('xv').value='';document.querySelectorAll('.lz,.it').forEach(g=>g.classList.remove('on'));tela('abrir','Digite o seu PIN',txt||'','Esqueci o PIN');espera()}
+function pedir(txt){st=null;chave=null;tok=null;confl=null;pend=null;aba='casa';verV=false;$('conf').hidden=true;for(const i of['k1','k2','km','kt','ks','nq','ns'])$(i).innerHTML='';apagar=false;ver();$('ini').hidden=true;$('tit').textContent='Minha casa';$('prox').textContent='';$('pat').value='';$('rr').value='';for(const i of['rt','rs','rb','rv','rp','rh','rf','ouro','lx','linha','fontes','metas','anos','esp','cmp','tl','sf','falta','pct'])$(i).innerHTML='';C.forEach(([k])=>$('c1'+k).value='');M.forEach((_,i)=>$('v'+i).textContent='');$('xv').value='';document.querySelectorAll('.lz,.it').forEach(g=>g.classList.remove('on'));tela('abrir','Digite o seu PIN',txt||'','Esqueci o PIN');espera()}
 function espera(){clearInterval(relogio);const f=()=>{const s=Math.ceil((tent().ate-Date.now())/1000),e=s>0&&trava==='abrir';$('teclas').querySelectorAll('button').forEach(b=>b.disabled=e);if(e)$('tp').textContent=`Muitas tentativas. Espere ${s>90?Math.ceil(s/60)+' minutos':s+' segundos'}.`;else{clearInterval(relogio);if($('tp').textContent.startsWith('Muitas'))$('tp').textContent=''}};f();if(tent().ate>Date.now())relogio=setInterval(f,1000)}
 async function pronto(){const p=dig;ocupado=true;try{
- if(trava==='criar'){if(/^(\d)\1{5}$/.test(p)||'01234567890'.includes(p)||'09876543210'.includes(p))return criar('Esse PIN é fácil de adivinhar. Escolha outro.');um=p;return tela('repetir','Digite o PIN de novo','Guarde bem: sem ele, só um backup recupera os dados.','Voltar')}
- if(trava==='repetir'){if(p!==um)return criar('Os dois não são iguais. Comece de novo.');$('tp').textContent='Protegendo os dados…';const ant=chave;chave=await gera(p,crypto.getRandomValues(new Uint8Array(16)),IT);if(await salvar()){localStorage.removeItem(CT);some()}else{chave=ant;criar('Não foi possível salvar. Tente de novo.')}return}
- if(trava==='abrir'){if(tent().ate>Date.now())return espera();$('tp').textContent='Abrindo…';const g=bruto();let x=null,c=null;try{c=await gera(p,un(g.sal),g.it);x=valida(await decifra(g,c))}catch(e){}
-  if(x){localStorage.removeItem(CT);chave=c;st=x;campos();ver();some();return}
+ if(trava==='criar'){if(/^(\d)\1{5}$/.test(p)||'01234567890'.includes(p)||'09876543210'.includes(p))return criar('Esse PIN é fácil de adivinhar. Escolha outro.');um=p;return tela('repetir','Digite o PIN de novo','Guarde bem: sem ele, só a nuvem ou um backup recupera os dados.','Voltar')}
+ if(trava==='repetir'){if(p!==um)return criar('Os dois não são iguais. Comece de novo.');$('tp').textContent='Protegendo os dados…';const ant=chave;chave=await gera(p,crypto.getRandomValues(new Uint8Array(16)),IT);if(await salvar(!ant)){localStorage.removeItem(CT);some();sincroniza()}else{chave=ant;criar('Não foi possível salvar. Tente de novo.')}return}
+ if(trava==='abrir'){if(tent().ate>Date.now())return espera();$('tp').textContent='Abrindo…';const g=bruto();let x=null,c=null;try{c=await gera(p,un(g.sal),g.it);x=carrega(await decifra(g,c))}catch(e){}
+  if(x){localStorage.removeItem(CT);chave=c;st=x;campos();ver();some();sincroniza();return}
   const n=tent().n+1;localStorage.setItem(CT,JSON.stringify({n,ate:n>=5?Date.now()+Math.min(3600,30*2**(n-5))*1000:0}));dig='';bolas();$('tp').textContent='PIN incorreto.';espera()}
  }catch(e){dig='';bolas();$('tp').textContent='Algo deu errado. Tente de novo.'}finally{ocupado=false}}
 function tecla(x){if(!trava||ocupado||$('teclas').querySelector('button').disabled)return;if(x==='Apagar')dig=dig.slice(0,-1);else if(dig.length<6)dig+=x;bolas();if(dig.length===6){ocupado=true;setTimeout(pronto,80)}}
 $('teclas').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.t)};
 addEventListener('keydown',e=>{if(!trava)return;if(/^\d$/.test(e.key))tecla(e.key);else if(e.key==='Backspace')tecla('Apagar')});
 $('sec').onclick=()=>{if(ocupado)return;if(trava==='criar')return some();if(trava==='repetir')return criar();
- if(!apagar){apagar=true;$('tp').textContent='Não dá para recuperar o PIN. Você pode apagar tudo e importar um backup.';$('sec').textContent='Apagar os dados e recomeçar';return}
- localStorage.removeItem(CH);localStorage.removeItem(CT);clearInterval(relogio);$('teclas').querySelectorAll('button').forEach(b=>b.disabled=false);some();$('tit').textContent='Acenda a sua casa';$('prox').textContent='Preencha uma vez. Os valores ficam só neste aparelho.';ver()};
+ if(!apagar){apagar=true;$('tp').textContent='Não dá para recuperar o PIN. Você pode apagar tudo daqui e entrar na nuvem ou importar um backup.';$('sec').textContent='Apagar os dados e recomeçar';return}
+ localStorage.removeItem(CH);localStorage.removeItem(CT);clearInterval(relogio);pre=null;$('teclas').querySelectorAll('button').forEach(b=>b.disabled=false);some();$('tit').textContent='Acenda a sua casa';$('prox').textContent='Seus valores ficam protegidos pelo PIN neste aparelho.';ver()};
 $('troca').onclick=()=>criar('Digite o PIN novo.');
 // trava de novo quando o app fica mais de 15 segundos fora da tela
-let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=Date.now();return}if(saiu&&Date.now()-saiu>15000&&chave&&!ocupado){fila.then(()=>pedir())}saiu=0});
-const ro=new ResizeObserver(linha);ro.observe($('linha'));if(st)campos();ver();if(bruto()?.enc)pedir();else if(st)criar();
+let saiu=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=Date.now();return}if(saiu&&Date.now()-saiu>15000&&chave&&!ocupado){fila.then(()=>pedir())}else sincroniza();saiu=0});
+const ro=new ResizeObserver(linha);ro.observe($('linha'));{const g=bruto();if(g&&!g.enc){st=valida(g);if(st)Object.assign(st,local())}}if(st)campos();ver();if(bruto()?.enc)pedir();else if(st)criar();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
