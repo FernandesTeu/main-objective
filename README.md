@@ -13,7 +13,7 @@ Abra o endereço no Safari, toque em Compartilhar e em Adicionar à Tela de Iní
 Edite `app/index.html` e publique. O app busca a versão nova quando abre com internet. Ao trocar ícones ou fonte, mude `VERSAO` em `app/sw.js`.
 
 ## Histórias e extras
-Cada ano tem um tema em `TEMA` (casa, jardim, vida, futuro, balões, mudança), com um desenho por mês. Aportes extras ficam em `anos[ano].ext` e contam na barra do ano.
+Cada ano tem um tema em `TEMA` (casa, jardim, vida, futuro, balões, mudança), com um desenho por mês. A cena acumula o que foi marcado nos anos anteriores; `SO` lista os itens que só aparecem no próprio ano e `MOVE` ajusta posições. Aportes extras ficam em `anos[ano].ext` e contam na barra do ano.
 
 ## PIN
 O PIN não é gravado. Ele gera uma chave (PBKDF2-SHA-256, 600 mil iterações, sal aleatório) que cifra os dados com AES-GCM. PIN errado não decifra. Após 5 erros, há uma espera crescente. Sem o PIN, só um backup recupera os dados.

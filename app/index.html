@@ -21,7 +21,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 
 
 .top{padding:calc(env(safe-area-inset-top,0px) + 22px) max(5vw,16px) 8px}.top p{margin-top:10px;font-size:18px}
-#casa{display:block;width:100%;height:clamp(300px,50vw,600px)}
+#casa{display:block;width:100%;height:clamp(368px,63.4vw,760px);max-width:1200px;margin:auto}
 .lz{opacity:0;transition:opacity .9s}.on{opacity:1}
 .hit{cursor:pointer}
 .bar{background:var(--deep)}
@@ -75,7 +75,7 @@ details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::af
 <div id="aviso" hidden>Para usar como app, toque em Compartilhar e em Adicionar à Tela de Início. Depois, abra sempre pelo ícone: os dados do ícone são separados dos do Safari. <button type="button" id="fechaAviso">Entendi</button></div>
 <main>
 <header class="top"><div class="in"><h1 id="tit">Acenda a sua casa</h1><p id="prox" class="soft">Preencha uma vez. Os valores ficam só neste aparelho.</p></div></header>
-<svg id="casa" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Casa de luxo com piscina; cada aporte completa uma parte da cena">
+<svg id="casa" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Casa de luxo com piscina; cada aporte completa uma parte da cena">
 <defs>
 <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3440" id="s0"/><stop offset=".5" stop-color="#2f6b74" id="s1"/><stop offset=".8" stop-color="#e98d70" id="s2"/><stop offset="1" stop-color="#ffc08f" id="s3"/></linearGradient>
 <linearGradient id="vid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3e7480"/><stop offset="1" stop-color="#1c4652"/></linearGradient>
@@ -90,7 +90,7 @@ details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::af
 <path d="M0 372C120 300 210 330 320 290S520 350 640 300 860 340 960 296s170 30 240 20V480H0Z" fill="#a86f6c" opacity=".65"/>
 <path d="M0 420C140 360 260 400 400 372s260 34 420 6 260 20 380-4V480H0Z" fill="#4d5f66"/>
 <g id="estrelas" class="lz"></g><g id="ouro"></g><g id="longe"></g>
-<rect y="468" width="1200" height="152" fill="#123f3c"/>
+<rect y="468" width="1200" height="292" fill="#123f3c"/>
 <path d="M0 468h1200v16C900 496 300 496 0 484Z" fill="#1f5a4d"/>
 <g id="tras"></g><!-- palmeiras -->
 <g id="palmas"></g>
@@ -132,7 +132,7 @@ details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::af
 <section class="band bar"><div class="in"><h2 id="tema"></h2><div id="anos" role="group" aria-label="Escolha o ano"></div><div class="trilho" role="img" id="trilho"><div id="cheio"></div></div>
 <div class="ends"><div><b id="pct"></b><span class="soft" id="sp"></span></div><div><b id="falta"></b><span class="soft" id="sf"></span></div></div>
 <div class="row"><button type="button" class="btn" id="previa" aria-pressed="false">Ver tudo pronto</button><span id="estado" class="soft" role="status"></span></div></div></section>
-<section class="band"><div class="in"><h2 id="tc"></h2><p class="soft">Toque no mês quando aportar. Tocar de novo desfaz. Os meses em terracota têm reforço.</p>
+<section class="band"><div class="in"><h2 id="tc"></h2><p class="soft">Toque no mês quando aportar. Tocar de novo desfaz. O que você completa continua na casa nos anos seguintes. Os meses em terracota têm reforço.</p>
 <div class="meses" id="meses"></div></div></section>
 <section class="band bar"><div class="in"><h2>Aportou mais que o combinado?</h2><p class="soft">Lance só a diferença. Ela conta na barra do ano e põe uma estrela dourada no céu.</p>
 <form id="fx"><label for="xv">Valor extra<input id="xv" inputmode="decimal" autocomplete="off"></label><label for="xm">Mês<select id="xm"></select></label><button class="btn p">Lançar extra</button><span id="msx" class="soft" role="status"></span></form><ul id="lx"></ul></div></section>
@@ -204,25 +204,25 @@ const painel=x=>pa(`M${x} 200l14-28h78l-14 28z`,'#1d3f7a')+tr(`M${x+7} 186h78M${
 const TEMA={
 2027:{t:'Acender a casa',c:'Cada aporte acende uma luz',s:['#0c3440','#2f6b74','#e98d70','#ffc08f']},
 2028:{t:'Plantar o jardim',c:'Cada aporte faz o jardim crescer',s:['#14506b','#3f97ad','#a9dcd6','#ffe9b8'],i:[
- ['o gramado',pa('M0 468h1200v152H0Z','#3f9455')+pa('M0 468h1200v14C900 494 300 494 0 482Z','#5cb56c'),'t'],
- ['as margaridas',[0,1,2,3,4,5,6].map(i=>flor(318+i*36,612-(i%2)*5,'#fff')).join('')],
+ ['o gramado',pa('M0 468h1200v292H0Z','#3f9455')+pa('M0 468h1200v14C900 494 300 494 0 482Z','#5cb56c'),'t'],
+ ['as margaridas',[0,1,2,3,4,5,6].map(i=>flor(318+i*36,620-(i%2)*5,'#fff')).join('')],
  ['a cerca viva',Array.from({length:34},(_,i)=>i*36).map(x=>circ(x,464,24,'#2c7a48')+circ(x+14,456,16,'#3c9159')).join(''),'t'],
- ['as rosas',[0,1,2,3,4,5,6,7].map(i=>flor(604+i*36,612-(i%2)*5,i%3?'#e8486a':'#ff8fa3')).join('')],
+ ['as rosas',[0,1,2,3,4,5,6,7].map(i=>flor(604+i*36,620-(i%2)*5,i%3?'#e8486a':'#ff8fa3')).join('')],
  ['o ipê-amarelo',arv(236,478,'#ffd23f','#f2b51d',[[-30,-120],[10,-150],[36,-118],[-6,-100]].map(([a,b])=>circ(236+a,478+b,6,'#fff1a8')).join('')),'t'],
  ['a jabuticabeira',arv(966,478,'#3c9159','#2c7a48',[[-30,-100],[-8,-128],[22,-140],[34,-104],[4,-96],[-22,-140]].map(([a,b])=>circ(966+a,478+b,6,'#3b1f4a')).join('')),'t'],
- ['os vasos da varanda',vaso(330,498)+vaso(672,498)+vaso(790,330)+vaso(888,330)],
+ ['os vasos da varanda',vaso(566,498)+vaso(672,498)+vaso(790,330)+vaso(888,330)],
  ['a fonte',pa('M250 560h64l-10 16h-44z','#d8cfc4')+ret(277,530,10,30,'#c2b6aa')+pa('M262 534h40l-8 9h-24z','#d8cfc4')+tr('M282 528q-4-20-18 6M282 528q4-20 18 6M282 526v-14','#bff4ff',3)],
  ['a horta',ret(196,590,92,20,'#9a6a4c','rx="3"')+[208,226,244,262,278].map((x,i)=>pa(`M${x} 590q-10-6-8-18q8 4 8 18q0-14 8-18q2 12-8 18`,i%2?'#6cc26f':'#3f9a5c')+(i%2?circ(x,588,4,'#e8503a'):'')).join('')],
  ['o banco de madeira',ret(842,528,84,8,'#b5764e')+ret(842,512,84,6,'#b5764e')+ret(842,500,84,6,'#b5764e')+tr('M850 500v50M918 500v50','#6a4436',5)],
- ['as borboletas',[[350,430,'#ff9472'],[590,470,'#ffd45e'],[820,200,'#fff'],[470,180,'#ff8fa3'],[900,440,'#8fd8ff']].map(([x,y,c])=>pa(`M${x} ${y}q-18-20-20-4q0 12 20 8q20 4 20-8q-2-16-20 4`,c)+tr(`M${x} ${y-4}v14`,'#3a2723',2)).join('')],
- ['o arco-íris',['#e8486a','#ff9a4d','#ffd84d','#5cc46f','#4aa8e0','#8a6bd1'].map((c,i)=>`<path d="M${170+i*11} 470A${430-i*11} ${430-i*11} 0 0 1 ${1030-i*11} 470" fill="none" stroke="${c}" stroke-width="11" opacity=".8"/>`).join(''),'l']]},
+ ['as borboletas',[[350,430,'#ff9472'],[590,470,'#ffd45e'],[820,200,'#fff'],[470,136,'#ff8fa3'],[900,440,'#8fd8ff']].map(([x,y,c])=>pa(`M${x} ${y}q-18-20-20-4q0 12 20 8q20 4 20-8q-2-16-20 4`,c)+tr(`M${x} ${y-4}v14`,'#3a2723',2)).join('')],
+ ['os passarinhos',[[838,'#4aa8e0',1],[860,'#e8486a',1],[886,'#ffd23f',-1]].map(([x,c,d])=>`<g transform="translate(${x} 258) scale(${d} 1)">${pa('M-11 0q-2-15 11-16q12 1 10 12q-4 7-21 4l-9 3z',c)+circ(5,-11,1.800,'#1d1d22')+pa('M10-11l7 2-7 2z','#ff9a4d')}</g>`).join('')]]},
 2029:{t:'Encher de vida',c:'Cada aporte traz vida para a casa',s:['#54304a','#b4586a','#f59a6a','#ffd79a'],i:[
  ['o cachorro',pa('M700 606v-22q0-8 10-8h34l10-14h14l4 10h8q0 10-12 10v24h-9v-16h-38v16z','#c98a52')+pa('M700 586q-12-6-10-20','none','stroke="#c98a52" stroke-width="6" stroke-linecap="round"')+circ(764,569,2.5,'#2a1a14')+pa('M752 562q-6 4-4 14l8-4z','#8a5530')],
  ['o gato no telhado',pa('M330 204q-2-24 12-28l-1-12 7 6h8l7-6-1 14q10 8 8 26z','#2b2b38')+tr('M368 200q18 0 14-18','#2b2b38',6)+circ(347,178,2,'#ffe09a')+circ(356,178,2,'#ffe09a')],
  ['a bicicleta',tr('M912 468m-18 0a18 18 0 1 0 36 0a18 18 0 1 0-36 0M972 468m-18 0a18 18 0 1 0 36 0a18 18 0 1 0-36 0','#26343a',4)+tr('M912 468l18-34h30l12 34M930 434l14 34h-32M960 434l-16 34M958 424h12M924 430h14','#e8486a',4)],
  ['a bola na piscina',circ(560,526,15,'#fff')+pa('M560 511a15 15 0 0 1 13 22l-13-7z','#e8486a')+pa('M547 533a15 15 0 0 1 0-15l13 8z','#4aa8e0')+pa('M573 533a15 15 0 0 1-26 0l13-7z','#ffd45e')],
  ['a churrasqueira',ret(300,470,46,18,'#2b2b38','rx="8"')+tr('M308 488l-8 34M338 488l8 34','#2b2b38',4)+ret(296,464,54,6,'#8a8f98')+ret(304,457,14,7,'#b5523c','rx="3"')+ret(324,457,14,7,'#b5523c','rx="3"')+tr('M312 448q-8-10 0-18t0-18M332 446q-8-10 0-18','#fff8',4)],
- ['a rede no terraço',pa('M794 282q50 52 96 0q-4 44-48 44t-48-44','#ffd45e')+tr('M794 282q50 52 96 0','#e8503a',4)+tr('M812 300v14M830 308v16M850 310v16M870 300v14','#e8503a',3)],
+ ['a rede entre as árvores',pa('M238 408q27 46 56 0q-2 34-28 36t-28-36','#ffd45e')+tr('M236 406q28 48 58 0','#e8503a',4)+tr('M250 424v12M266 431v12M282 424v12','#e8503a',3)],
  ['o guarda-sol','<g transform="translate(14 22)">'+tr('M886 560V470','#fffaf2',5)+pa('M828 486q12-42 58-42t58 42z','#e8486a')+pa('M866 486q4-38 20-42q16 4 20 42z','#fffaf2')+pa('M838 556l12-16h44l26-20 6 6-24 30z','#4aa8e0')+'</g>'],
  ['o cantinho da música',pa('M806 482q-16 0-16-16 0-10 8-13-5-12 8-14t13 14q8 3 8 13 0 16-21 16','#c9793f')+circ(808,460,5,'#3a2016')+tr('M808 456V396','#5a3a2c',5)+tr('M803 396h10M803 402h10','#e8c79b',3)+tr('M846 470v-38l20-5v36','#fffaf2',4)+circ(841,471,6,'#fffaf2')+circ(861,464,6,'#fffaf2')],
  ['o almoço de domingo',ret(228,566,104,7,'#fffaf2')+pa('M228 573h104l-6 14h-92z','#ff9472')+tr('M244 586v22M316 586v22','#7d4b36',5)+pa('M262 566q18-22 36 0z','#c8452f')+circ(246,560,5,'#5cb56c')+circ(314,560,6,'#ffd45e')],
@@ -233,14 +233,14 @@ const TEMA={
  ['o 1º painel solar',painel(262)],['o 2º painel solar',painel(362)],['o 3º painel solar',painel(462)],['o 4º painel solar',painel(562)],
  ['a bateria',ret(908,410,34,56,'#f4f8fa','rx="5"')+ret(915,420,20,6,'#2b4a52','rx="2"')+ret(915,432,20,26,'#5ce08a','rx="2"')+pa('M926 434l-8 12h6l-2 10 9-13h-6z','#0d2b4a')],
  ['o carregador',ret(776,404,13,40,'#f4f8fa','rx="3"')+circ(782,413,4,'#5ce08a')+tr('M782 444q0 30 34 22','#26343a',4)],
- ['o carro elétrico',pa('M880 520q0-20 20-22l16-18q4-5 12-5h26q8 0 12 5l12 18q18 2 18 22z','#f4f8fa')+pa('M914 498l12-15h12v15zM943 498v-15h12l10 15z','#1f5c86')+circ(906,520,11,'#26343a')+circ(972,520,11,'#26343a')+circ(906,520,4,'#c8d4da')+circ(972,520,4,'#c8d4da')+pa('M938 502l-7 10h6l-2 8 8-11h-6z','#2fbf71')],
- ['a turbina de vento',pa('M228 470l5-250h6l5 250z','#f4f8fa')+[0,120,240].map(a=>`<path d="M236 220q10-40 0-92q-12 52 0 92" fill="#f4f8fa" transform="rotate(${a+18} 236 220)"/>`).join('')+circ(236,220,7,'#c8d4da'),'t'],
+ ['o carro elétrico',ret(787,373,104,97,'url(#lum)')+'<g transform="translate(-93 -65)">'+pa('M880 520q0-20 20-22l16-18q4-5 12-5h26q8 0 12 5l12 18q18 2 18 22z','#f4f8fa')+pa('M914 498l12-15h12v15zM943 498v-15h12l10 15z','#1f5c86')+circ(906,520,11,'#26343a')+circ(972,520,11,'#26343a')+circ(906,520,4,'#c8d4da')+circ(972,520,4,'#c8d4da')+pa('M938 502l-7 10h6l-2 8 8-11h-6z','#2fbf71')+'</g>'],
+ ['a turbina de vento',pa('M228 470l5-250h6l5 250z','#f4f8fa')+[0,120,240].map(a=>`<path d="M236 220q10-40 0-92q-12 52 0 92" fill="#f4f8fa" transform="rotate(${a+18} 236 220)"/>`).join('')+circ(236,220,7,'#c8d4da'),'l'],
  ['o robô jardineiro',pa('M204 610v-10q0-16 18-16h38q20 0 22 20v6z','#ff9472')+circ(220,610,9,'#26343a')+circ(266,610,9,'#26343a')+circ(248,596,5,'#5ce08a')+tr('M226 584v-12','#26343a',3)+circ(226,570,4,'#ffe09a')],
  ['as luzes inteligentes',ret(252,340,460,7,'#5ff0e0')+ret(240,200,484,4,'#5ff0e0')+pa('M345 500H785L840 568H290Z','none','stroke="#5ff0e0" stroke-width="5"')],
  ['o drone de entregas',tr('M392 92h96M402 92v-10M478 92v-10M384 80h36M460 80h36','#f4f8fa',4)+ret(418,88,44,16,'#f4f8fa','rx="6"')+circ(440,97,4,'#e8503a')+tr('M428 104v14M452 104v14','#f4f8fa',2)+ret(420,118,40,28,'#c98a52')+ret(436,118,8,28,'#ffd79a')],
- ['o telescópio',tr('M842 306l-18 24M842 306l18 24M842 306v24','#f4f8fa',4)+`<g transform="rotate(-32 842 300)">${ret(812,292,60,15,'#ffd45e','rx="4"')+ret(868,289,12,21,'#f4f8fa','rx="3"')}</g>`+tr('M900 60l-70 34','#fff',3)+circ(902,59,5,'#fff')]]},
+ ['o telescópio','<g transform="translate(-106 -152)">'+tr('M842 306l-18 24M842 306l18 24M842 306v24','#f4f8fa',4)+`<g transform="rotate(-32 842 300)">${ret(812,292,60,15,'#ffd45e','rx="4"')+ret(868,289,12,21,'#f4f8fa','rx="3"')}</g>`+'</g>'+tr('M900 60l-70 34','#fff',3)+circ(902,59,5,'#fff')]]},
 2031:{t:'Voar alto',c:'Cada aporte solta um balão',s:['#141f42','#3a4a86','#c27a98','#ffc9a3'],i:
- [['coragem',262,92,38,'#e8486a','#ffd45e'],['constância',364,58,27,'#4ac4c0','#fffaf2'],['paciência',452,116,33,'#ff9472','#fffaf2'],['foco',552,62,36,'#ffd45e','#e8503a'],['saúde',640,128,25,'#5cb56c','#fff1a8'],['família',716,64,33,'#e8503a','#ffc9a3'],['alegria',806,124,38,'#ffd45e','#4aa8e0'],['gratidão',884,56,27,'#fffaf2','#e8486a'],['sabedoria',958,134,34,'#4aa8e0','#fffaf2'],['esperança',224,212,21,'#8fe0b0','#2c7a48'],['parceria',850,218,19,'#ff8fa3','#ffd45e'],['conquista',604,20,20,'#ffd45e','#fffaf2']].map(([n,x,y,q,a,b])=>['o balão da '+n,balao(x,y+14,q,a,b),'l'])},
+ [['coragem',262,92,38,'#e8486a','#ffd45e'],['constância',364,58,27,'#4ac4c0','#fffaf2'],['paciência',452,116,33,'#ff9472','#fffaf2'],['foco',552,62,36,'#ffd45e','#e8503a'],['saúde',640,128,25,'#5cb56c','#fff1a8'],['família',716,64,33,'#e8503a','#ffc9a3'],['alegria',806,124,38,'#ffd45e','#4aa8e0'],['gratidão',884,56,27,'#fffaf2','#e8486a'],['sabedoria',958,134,34,'#4aa8e0','#fffaf2'],['esperança',962,232,20,'#8fe0b0','#2c7a48'],['parceria',850,218,19,'#ff8fa3','#ffd45e'],['conquista',604,20,20,'#ffd45e','#fffaf2']].map(([n,x,y,q,a,b])=>['o balão da '+n,balao(x,y+14,q,a,b),'l'])},
 2032:{t:'A chave na mão',c:'Cada aporte aproxima a mudança',s:['#7a3b35','#d9745a','#ffb877','#ffe9b0'],i:[
  ['o tapete vermelho',pa('M716 470h40l22 30h-70z','#c8283f')+tr('M716 470l-8 30M756 470l22 30','#ffd45e',3)],
  ['o laço na casa',ret(470,214,22,124,'#e8283f')+ret(252,262,460,20,'#e8283f')+pa('M481 272q-64-48-70-8t70 8q64-48 70-8t-70 8','#ff5a6e')+pa('M481 272l-30 50 16-4 14-30 14 30 16 4z','#c8283f')+circ(481,272,11,'#c8283f')],
@@ -250,7 +250,10 @@ const TEMA={
  ['o brinde',[[440,12],[486,-12]].map(([x,a])=>`<g transform="rotate(${a} ${x} 590)">${pa(`M${x-12} 546h24l-5 34h-14z`,'#fff6d8')+pa(`M${x-10} 556h20l-4 24h-12z`,'#ffd45e')+tr(`M${x} 580v26M${x-9} 608h18`,'#fff6d8',3)}</g>`).join('')+[[452,534],[470,522],[464,540]].map(([x,y])=>circ(x,y,3,'#fff')).join('')],
  ['os confetes',Array.from({length:70},(_,i)=>{const x=200+(i*137)%800,y=10+(i*83)%300;return `<rect x="${x}" y="${y}" width="9" height="5" fill="${['#e8283f','#ffd45e','#4ac4c0','#fffaf2','#ff9472'][i%5]}" transform="rotate(${i*47%180} ${x} ${y})"/>`}).join('')],
  ['a chave de casa',circ(600,96,120,'url(#halo)')+`<g transform="rotate(-18 600 96)"><circle cx="536" cy="96" r="30" fill="none" stroke="#ffcf4a" stroke-width="15"/>${ret(564,88,112,16,'#ffcf4a','rx="3"')+ret(640,102,13,24,'#ffcf4a')+ret(662,102,13,18,'#ffcf4a')+ret(564,88,112,5,'#fff1a8','rx="2"')}</g>`]]}};
-let cena=0;function monta(){if(cena===ano)return;cena=ano;const T=TEMA[ano],g={f:'',t:'',l:''};(T.i||[]).forEach(([n,d,c='f'],i)=>g[c]+=`<g class="it" data-i="${i}">${d}</g>`);$('frente').innerHTML=g.f;$('tras').innerHTML=g.t;$('longe').innerHTML=g.l;
+// a cena acumula: cada ano traz o que foi marcado nos anteriores, menos os itens de ocasião
+const MOVE={2028:{7:[278,160],8:[8,60],9:[30,130]},2029:{0:[-90,84],1:[325,0],2:[-156,250],7:[6,-152],8:[190,74],11:[-134,130]},2030:{8:[676,135]},2032:{2:[0,140],3:[-270,135],4:[-236,178],5:[8,32]}};
+const SO={2029:[9,10,11],2030:[10],2031:[0,1,2,3,4,5,6,7,8,9,10,11]};
+let cena=0;function monta(){if(cena===ano)return;cena=ano;const g={f:'',t:'',l:''};for(let y=Y0+1;y<=ano;y++)TEMA[y].i.forEach(([n,d,c='f'],i)=>{if(y<ano&&SO[y]?.includes(i))return;const m=MOVE[y]?.[i];g[c]+=`<g class="it" data-y="${y}" data-i="${i}"${m?` transform="translate(${m})"`:''}>${d}</g>`});$('frente').innerHTML=g.f;$('tras').innerHTML=g.t;$('longe').innerHTML=g.l;const T=TEMA[ano];
  T.s.forEach((c,i)=>$('s'+i).setAttribute('stop-color',c));document.documentElement.style.setProperty('--ceu',T.s[0]);document.querySelector('meta[name=theme-color]').content=T.s[0];
  $('tema').textContent=`${ano}: ${T.t}`;$('tc').textContent=T.c}
 const item=i=>TEMA[ano].i?TEMA[ano].i[i][0]:M[i][1];
@@ -282,7 +285,7 @@ function ver(){$('ini').hidden=!!st;$('painel').hidden=!st;if(!st)return;monta()
  $('prox').textContent=pr<0?(fim?(ano<Y1?`Tudo pronto. Em ${ano+1}: ${TEMA[ano+1].t.toLowerCase()}.`:'Tudo pronto. A casa é sua.'):'Todos os meses feitos.'):`${fim?'Meta batida, e ainda dá para completar a cena':'A seguir: '+item(pr)}. ${fim?'A seguir: '+item(pr)+'.':`Chega com o aporte de ${M[pr][0].toLowerCase()}, de ${R(ap(pr))}.`}`;
  $('anos').innerHTML=ANOS.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===ano}">${y}<i><b style="width:${Math.min(100,junto(y)/meta(y)*100)}%"></b></i></button>`).join('');
  $('cheio').style.width=Math.min(100,p)+'%';$('pct').textContent=p.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';$('sp').textContent=`dos aportes de ${ano}`;$('falta').textContent=!fim?'Faltam '+R(falta):falta<0?R(falta)+' a mais':'Nada falta';$('sf').textContent=`de ${R(T)}`;$('trilho').setAttribute('aria-label',`${$('pct').textContent} dos aportes de ${ano}`);
- document.querySelectorAll('.lz[data-m]').forEach(g=>g.classList.toggle('on',prev||ano>Y0||feito(+g.dataset.m)));document.querySelectorAll('.it').forEach(g=>g.classList.toggle('on',prev||feito(+g.dataset.i)));
+ document.querySelectorAll('.lz[data-m]').forEach(g=>g.classList.toggle('on',prev||feito(+g.dataset.m,Y0)));document.querySelectorAll('.it').forEach(g=>g.classList.toggle('on',prev||feito(+g.dataset.i,+g.dataset.y)));
  $('fogos').classList.toggle('on',ano===Y0&&(prev||fim));$('estrelas').classList.toggle('on',[2027,2030,2031].includes(ano)&&(prev||ano>Y0||p>=50));
  $('ouro').innerHTML=X.slice(0,14).map((_,i)=>{const x=232+(i*211)%740,y=34+(i*67)%130;return circ(x,y,30,'url(#halo)')+`<path d="M${x} ${y-15}l4.5 10 11 1-8 7.500 2.500 11-10-6-10 6 2.500-11-8-7.500 11-1z" fill="#ffd23f" stroke="#fff1a8" stroke-width="1.500"/>`}).join('');
  M.forEach((m,i)=>{const b=$('m'+i);b.hidden=i>=n;if(i>=n)return;b.setAttribute('aria-pressed',feito(i));b.className=nota(i)?'r':'';b.querySelector('span').textContent=item(i);$('v'+i).textContent=R(ap(i))+nota(i)});
