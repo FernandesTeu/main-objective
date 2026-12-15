@@ -56,6 +56,10 @@ html{background:#0c3440}body{-webkit-text-size-adjust:100%}button{-webkit-tap-hi
 details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::after{content:"Abrir";margin-left:auto;font-size:15px;font-weight:500;color:var(--luz)}details[open]>summary::after{content:"Fechar"}summary{font-size:20px;font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
 .fim{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
 #ini .in{max-width:760px}
+.top{background:var(--ceu,#0c3440);transition:background .6s}#tema{margin:0 0 14px}
+.it{opacity:0;transition:opacity .9s}.it.on{opacity:1}
+#fx label:last-of-type{width:170px}select{font:inherit;font-size:18px;color:inherit;display:block;width:100%;margin-top:6px;background:var(--deep);border:1.5px solid #5f8f97;border-radius:10px;padding:9px 12px;min-height:46px}
+#lx{list-style:none;padding:0;margin:16px 0 0;max-width:560px}#lx li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);min-height:52px}#lx b{margin-left:auto;font-weight:600}#lx button{background:none;border:0;text-decoration:underline;color:var(--soft);padding:0 4px}
 #anos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
 #anos button{background:var(--pan);border:0;border-radius:12px;padding:8px 2px;font-weight:600;font-size:16px;line-height:1.2}#anos i{display:block;height:5px;border-radius:3px;background:#2b5d68;margin:6px 8px 0;overflow:hidden}#anos i b{display:block;height:100%;background:var(--coral)}
 #anos [aria-pressed=true]{background:var(--luz);color:#17343a}#anos [aria-pressed=true] i{background:#cdb277}
@@ -71,9 +75,9 @@ details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::af
 <div id="aviso" hidden>Para usar como app, toque em Compartilhar e em Adicionar à Tela de Início. Depois, abra sempre pelo ícone: os dados do ícone são separados dos do Safari. <button type="button" id="fechaAviso">Entendi</button></div>
 <main>
 <header class="top"><div class="in"><h1 id="tit">Acenda a sua casa</h1><p id="prox" class="soft">Preencha uma vez. Os valores ficam só neste aparelho.</p></div></header>
-<svg id="casa" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Casa de luxo com piscina ao anoitecer; cada aporte acende uma luz">
+<svg id="casa" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Casa de luxo com piscina; cada aporte completa uma parte da cena">
 <defs>
-<linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3440"/><stop offset=".5" stop-color="#2f6b74"/><stop offset=".8" stop-color="#e98d70"/><stop offset="1" stop-color="#ffc08f"/></linearGradient>
+<linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3440" id="s0"/><stop offset=".5" stop-color="#2f6b74" id="s1"/><stop offset=".8" stop-color="#e98d70" id="s2"/><stop offset="1" stop-color="#ffc08f" id="s3"/></linearGradient>
 <linearGradient id="vid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3e7480"/><stop offset="1" stop-color="#1c4652"/></linearGradient>
 <linearGradient id="lum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset="1" stop-color="#ffc46b"/></linearGradient>
 <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8d92"/><stop offset="1" stop-color="#174552"/></linearGradient>
@@ -85,10 +89,10 @@ details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::af
 <circle cx="930" cy="392" r="54" fill="#ffe3b5"/>
 <path d="M0 372C120 300 210 330 320 290S520 350 640 300 860 340 960 296s170 30 240 20V480H0Z" fill="#a86f6c" opacity=".65"/>
 <path d="M0 420C140 360 260 400 400 372s260 34 420 6 260 20 380-4V480H0Z" fill="#4d5f66"/>
-<g id="estrelas" class="lz"></g>
+<g id="estrelas" class="lz"></g><g id="ouro"></g><g id="longe"></g>
 <rect y="468" width="1200" height="152" fill="#123f3c"/>
 <path d="M0 468h1200v16C900 496 300 496 0 484Z" fill="#1f5a4d"/>
-<!-- palmeiras -->
+<g id="tras"></g><!-- palmeiras -->
 <g id="palmas"></g>
 <g class="lz" data-m="9"><ellipse cx="292" cy="400" rx="70" ry="110" fill="url(#halo)"/><ellipse cx="948" cy="400" rx="70" ry="110" fill="url(#halo)"/><path d="M286 474h14l-4-8h-6zM941 474h14l-4-8h-6z" fill="#ffe09a"/></g>
 <!-- volume terreo -->
@@ -119,20 +123,23 @@ details{margin-top:30px}summary::-webkit-details-marker{display:none}summary::af
 <g class="lz" data-m="7"><path d="M357 505H775L822 562H308Z" fill="url(#agual)"/><path d="M380 522q30-8 60 0t60 0 60 0 60 0 60 0M350 544q36-9 72 0t72 0 72 0 72 0 72 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/><path d="M690 520q24-14 50 0l-4 8q-20-9-42 0z" fill="#ff9472"/></g>
 <g class="lz" data-m="8"><path d="M722 202H750V372H722Z" fill="url(#lum)"/><path d="M722 360h8v-16h8v-16h8v-16h4M722 290h8v-16h8v-16h8v-16h4" stroke="#7d4b36" stroke-width="4" fill="none"/></g>
 <g class="lz" data-m="10"><path d="M786 372H892V470H786Z" fill="url(#lum)"/><path d="M796 464v-20q2-8 12-10l12-18q4-6 12-6h22q8 0 12 6l10 18q8 2 8 10v20z" fill="#c8452f"/><path d="M818 434l10-16h26l10 16z" fill="#1c4652"/><path d="M800 444h14v8h-14zM868 444h14v8h-14z" fill="#fff6d8"/><path d="M802 464h16v7h-16zM864 464h16v7h-16z" fill="#1d1d22"/></g>
-<g class="lz" data-m="11"><path d="M782 268q14 14 28 0t28 0 28 0 28 0" stroke="#5a3a2c" stroke-width="1.5" fill="none"/><g id="varal"></g><path d="M812 330v-14h52v14M838 316v-14" stroke="#fffaf2" stroke-width="4" fill="none"/><g id="fogos"></g></g>
+<g class="lz" data-m="11"><path d="M782 268q14 14 28 0t28 0 28 0 28 0" stroke="#5a3a2c" stroke-width="1.5" fill="none"/><g id="varal"></g><path d="M812 330v-14h52v14M838 316v-14" stroke="#fffaf2" stroke-width="4" fill="none"/></g>
+<g id="frente"></g><g id="fogos" class="lz"></g>
 </svg>
 <section class="band bar" id="ini" hidden><div class="in"><h2>Comece com os seus números</h2><p class="soft">Se você recebeu um arquivo de dados, importe e pule o preenchimento.</p>
 <div class="row"><button type="button" class="btn" id="imp1">Importar arquivo</button><span id="msi" role="status" class="soft"></span></div><form id="f0" style="display:block"><div class="campos" id="c0"></div><button class="btn p">Começar</button></form></div></section>
 <div id="painel" hidden>
-<section class="band bar"><div class="in"><div id="anos" role="group" aria-label="Escolha o ano"></div><div class="trilho" role="img" id="trilho"><div id="cheio"></div></div>
+<section class="band bar"><div class="in"><h2 id="tema"></h2><div id="anos" role="group" aria-label="Escolha o ano"></div><div class="trilho" role="img" id="trilho"><div id="cheio"></div></div>
 <div class="ends"><div><b id="pct"></b><span class="soft" id="sp"></span></div><div><b id="falta"></b><span class="soft" id="sf"></span></div></div>
-<div class="row"><button type="button" class="btn" id="previa" aria-pressed="false">Ver a casa toda acesa</button><span id="estado" class="soft" role="status"></span></div></div></section>
-<section class="band"><div class="in"><h2>Cada aporte acende uma luz</h2><p class="soft">Toque no mês quando aportar. Tocar de novo desfaz. Os meses em terracota têm reforço.</p>
+<div class="row"><button type="button" class="btn" id="previa" aria-pressed="false">Ver tudo pronto</button><span id="estado" class="soft" role="status"></span></div></div></section>
+<section class="band"><div class="in"><h2 id="tc"></h2><p class="soft">Toque no mês quando aportar. Tocar de novo desfaz. Os meses em terracota têm reforço.</p>
 <div class="meses" id="meses"></div></div></section>
-<section class="band bar"><div class="in"><h2 id="tl"></h2><p class="soft">Só o que você aporta, sem rendimento. A linha coral é o plano; a amarela é você.</p><svg id="linha" role="img" aria-label="Aportes somados mês a mês, plano e realizado"></svg></div></section>
-<section class="band"><div class="in"><h2>O que falta, em pedaços menores</h2><p class="soft">Cada barra enche conforme o dinheiro entra.</p><div id="fontes"></div></div></section>
-<section class="band bar"><div class="in"><h2>Quanto juntar em cada ano</h2><p class="soft" id="sa"></p><div id="metas"></div></div></section>
-<section class="band fim"><div class="in">
+<section class="band bar"><div class="in"><h2>Aportou mais que o combinado?</h2><p class="soft">Lance só a diferença. Ela conta na barra do ano e põe uma estrela dourada no céu.</p>
+<form id="fx"><label for="xv">Valor extra<input id="xv" inputmode="decimal" autocomplete="off"></label><label for="xm">Mês<select id="xm"></select></label><button class="btn p">Lançar extra</button><span id="msx" class="soft" role="status"></span></form><ul id="lx"></ul></div></section>
+<section class="band"><div class="in"><h2 id="tl"></h2><p class="soft">Só o que você aporta, com os extras e sem rendimento. A linha coral é o plano; a amarela é você.</p><svg id="linha" role="img" aria-label="Aportes somados mês a mês, plano e realizado"></svg></div></section>
+<section class="band bar"><div class="in"><h2>O que falta, em pedaços menores</h2><p class="soft">Cada barra enche conforme o dinheiro entra.</p><div id="fontes"></div></div></section>
+<section class="band"><div class="in"><h2>Quanto juntar em cada ano</h2><p class="soft" id="sa"></p><div id="metas"></div></div></section>
+<section class="band bar fim"><div class="in">
 <details id="dp" style="margin-top:0"><summary>Patrimônio no fim do ano</summary><p class="soft">Não mexe na barra. Preencha no fim do ano com o valor do Investidor10.</p>
 <form id="fm"><label for="pat">Patrimônio hoje<input id="pat" inputmode="decimal" autocomplete="off"></label><button class="btn p">Guardar</button><span id="msg" class="soft" role="status"></span></form>
 <p class="grande" id="esp"></p><p class="soft" id="cmp"></p></details>
@@ -155,14 +162,14 @@ let st=null,prev=false,ano=Math.min(Y1,Math.max(Y0,new Date().getFullYear()));
 const nm=y=>y===Y1?8:12;
 const val=(y,k)=>{if(k==='dec'&&y===Y1)return 0;let a=y;while(a>Y0&&!(k in st.anos[a]))a--;const v=st.anos[a][k];return a===y?v:Math.round(v*(1+st.corr/100)**(y-a)/10)*10};
 const ap=(i,y=ano)=>val(y,'mes')+(M[i][2]?val(y,M[i][2]):0),nota=i=>M[i][2]&&val(ano,M[i][2])?' com '+M[i][3]:'',feito=(i,y=ano)=>st.anos[y].done.includes(i);
-const meta=y=>{let s=0;for(let i=0;i<nm(y);i++)s+=ap(i,y);return s},junto=y=>st.anos[y].done.reduce((s,i)=>s+ap(i,y),0);
-// em 2032 as luzes de setembro a dezembro acendem junto com janeiro, fevereiro, março e agosto
-const EX={8:0,9:1,10:2,11:7},dono=j=>ano===Y1&&j>7?EX[j]:j,extra=i=>{const j=ano===Y1?Object.keys(EX).find(j=>EX[j]===i):null;return j?' e '+M[j][1]:''};
+const meta=y=>{let s=0;for(let i=0;i<nm(y);i++)s+=ap(i,y);return s},junto=y=>st.anos[y].done.reduce((s,i)=>s+ap(i,y),0)+exs(y);
+// extras: [{m:mês, v:valor}]
+const exs=y=>st.anos[y].ext.reduce((s,e)=>s+e.v,0);
 const num=x=>{let t=String(x).replace(/[^\d.,]/g,'');t=t.includes(',')?t.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(t)?t.replace(/\./g,''):t;return parseFloat(t)};
-const ok=v=>Number.isFinite(v)&&v>=0&&v<1e9,novo=c=>({v:2,corr:c.corr,taxa:c.taxa,ini:c.ini,anos:Object.fromEntries(ANOS.map(y=>[y,y===Y0?{mes:c.mes,plr:c.plr,fgts:c.fgts,dec:c.dec,done:[]}:{done:[]}]))});
+const ok=v=>Number.isFinite(v)&&v>=0&&v<1e9,novo=c=>({v:2,corr:c.corr,taxa:c.taxa,ini:c.ini,anos:Object.fromEntries(ANOS.map(y=>[y,y===Y0?{mes:c.mes,plr:c.plr,fgts:c.fgts,dec:c.dec,done:[],ext:[]}:{done:[],ext:[]}]))});
 function valida(x){if(x?.cfg){const c=x.cfg;if(!['mes','plr','fgts','dec','ini','taxa'].every(k=>ok(c[k]))||!c.mes)return null;const n=novo({...c,corr:5});n.anos[Y0].done=Object.keys(x.done||{}).map(Number).filter(i=>i>=0&&i<12);return n}// dados da versão 1
  if(x?.v!==2||!ok(x.corr)||x.corr>50||!ok(x.taxa)||x.taxa>50||!ok(x.ini)||!x.anos?.[Y0]||!K.every(([k])=>ok(x.anos[Y0][k]))||!x.anos[Y0].mes)return null;
- const n={v:2,corr:x.corr,taxa:x.taxa,ini:x.ini,anos:{}};for(const y of ANOS){const a=x.anos[y]||{},b={done:[...new Set(Array.isArray(a.done)?a.done:[])].filter(i=>Number.isInteger(i)&&i>=0&&i<nm(y))};for(const[k]of K)if(ok(a[k]))b[k]=a[k];if(ok(a.pat)&&/^\d{4}-\d\d-\d\d$/.test(a.em)){b.pat=a.pat;b.em=a.em}n.anos[y]=b}return n}
+ const n={v:2,corr:x.corr,taxa:x.taxa,ini:x.ini,anos:{}};for(const y of ANOS){const a=x.anos[y]||{},b={done:[...new Set(Array.isArray(a.done)?a.done:[])].filter(i=>Number.isInteger(i)&&i>=0&&i<nm(y))};b.ext=(Array.isArray(a.ext)?a.ext:[]).filter(e=>Number.isInteger(e?.m)&&e.m>=0&&e.m<nm(y)&&ok(e.v)&&e.v>0).map(({m,v})=>({m,v}));for(const[k]of K)if(ok(a[k]))b[k]=a[k];if(ok(a.pat)&&/^\d{4}-\d\d-\d\d$/.test(a.em)){b.pat=a.pat;b.em=a.em}n.anos[y]=b}return n}
 // Com PIN, o localStorage guarda só {enc,it,sal,iv,ct}. O PIN nunca é gravado: ele gera a chave (PBKDF2)
 // e o AES-GCM só abre os dados se a chave estiver certa. A chave fica na memória até o app travar.
 let chave=null,trava=null,fila=Promise.resolve(true);
@@ -185,6 +192,69 @@ s='';for(let x=572;x<692;x+=9)s+=`<path d="M${x} 234V326"/>`;$('ripas').innerHTM
 s='';for(const[x,y]of[[322,486],[250,520],[236,566],[880,486],[930,520],[960,566]])s+=`<circle cx="${x}" cy="${y}" r="30" fill="url(#halo)"/><path d="M${x} ${y+12}v-14" stroke="#fff0c2" stroke-width="4"/>`;$('jardim').innerHTML=s;
 s='';for(let i=0;i<8;i++)s+=`<circle cx="${789+i*14}" cy="${i%2?277:271}" r="4" fill="#fff0c2"/>`;$('varal').innerHTML=s;
 s='';for(const[x,y,r,c]of[[420,96,52,'#ffe09a'],[610,66,40,'#ff9472'],[840,110,58,'#b6fff2']])for(let k=0;k<14;k++){const a=k*Math.PI/7;s+=`<path d="M${x+Math.cos(a)*r*.35} ${y+Math.sin(a)*r*.35}L${x+Math.cos(a)*r} ${y+Math.sin(a)*r}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`}$('fogos').innerHTML=s;
+// ---- uma história por ano ----
+const circ=(x,y,q,c,o='')=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${c}" ${o}/>`,ret=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`,pa=(d,c,o='')=>`<path d="${d}" fill="${c}" ${o}/>`,tr=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const flor=(x,y,c,m='#ffd45e')=>tr(`M${x} ${y}v-20`,'#2f7a4a',3)+pa(`M${x} ${y-4}q10-2 12-10q-11 0-12 10`,'#3f9a5c')+[0,72,144,216,288].map(a=>circ(x+6*Math.cos(a*Math.PI/180),y-24+6*Math.sin(a*Math.PI/180),5,c)).join('')+circ(x,y-24,4,m);
+const arv=(x,y,c,c2,p='')=>pa(`M${x-7} ${y}q6-60 2-100h12q0 50 6 100z`,'#5b4038')+circ(x-34,y-104,36,c2)+circ(x+34,y-108,38,c2)+circ(x,y-138,46,c)+circ(x-18,y-110,34,c)+circ(x+20,y-116,30,c)+p;
+const vaso=(x,y)=>pa(`M${x-13} ${y-22}h26l-5 22h-16z`,'#d9704a')+pa(`M${x} ${y-22}q-22-10-18-34q16 8 18 34q0-30 0-44q8 18 0 44q2-26 20-34q2 24-20 34`,'#3f9a5c');
+const pessoa=(x,y,c,k,h=0)=>pa(`M${x-13} ${y}v-34q0-16 13-16t13 16v34z`,c)+circ(x,y-62,11,k)+pa(`M${x-11} ${y-64}q1-13 11-13t11 13q-10-7-22 0`,'#3a2723')+(h?tr(`M${x+11} ${y-40}l14-24`,c,7)+circ(x+26,y-68,5,k):'');
+const balao=(x,y,q,a,b)=>pa(`M${x} ${y+q*1.25}q${-q*.95}-${q*.75} ${-q}-${q*1.35}a${q} ${q} 0 0 1 ${2*q} 0q-${q*.05} ${q*.6} ${-q} ${q*1.35}`,a)+pa(`M${x} ${y+q*1.25}q${-q*.5}-${q*.8} ${-q*.42}-${q*1.4}q${q*.05}-${q*.75} ${q*.42}-${q*.95}q${q*.4} ${q*.2} ${q*.42} ${q*.95}q0 ${q*.6} ${-q*.42} ${q*1.4}`,b)+tr(`M${x-q*.2} ${y+q*1.1}v${q*.45}M${x+q*.2} ${y+q*1.1}v${q*.45}`,'#4a342c',1.5)+ret(x-q*.24,y+q*1.5,q*.48,q*.34,'#8a5f4b','rx="2"');
+const painel=x=>pa(`M${x} 200l14-28h78l-14 28z`,'#1d3f7a')+tr(`M${x+7} 186h78M${x+26} 200l14-28M${x+52} 200l14-28`,'#8fc3ff',1.5)+tr(`M${x+14} 172h78`,'#dceeff',2);
+// cada item: [nome, desenho, camada]; camada: f = frente (padrão), t = atrás da casa, l = no céu
+const TEMA={
+2027:{t:'Acender a casa',c:'Cada aporte acende uma luz',s:['#0c3440','#2f6b74','#e98d70','#ffc08f']},
+2028:{t:'Plantar o jardim',c:'Cada aporte faz o jardim crescer',s:['#14506b','#3f97ad','#a9dcd6','#ffe9b8'],i:[
+ ['o gramado',pa('M0 468h1200v152H0Z','#3f9455')+pa('M0 468h1200v14C900 494 300 494 0 482Z','#5cb56c'),'t'],
+ ['as margaridas',[0,1,2,3,4,5,6].map(i=>flor(318+i*36,612-(i%2)*5,'#fff')).join('')],
+ ['a cerca viva',Array.from({length:34},(_,i)=>i*36).map(x=>circ(x,464,24,'#2c7a48')+circ(x+14,456,16,'#3c9159')).join(''),'t'],
+ ['as rosas',[0,1,2,3,4,5,6,7].map(i=>flor(604+i*36,612-(i%2)*5,i%3?'#e8486a':'#ff8fa3')).join('')],
+ ['o ipê-amarelo',arv(236,478,'#ffd23f','#f2b51d',[[-30,-120],[10,-150],[36,-118],[-6,-100]].map(([a,b])=>circ(236+a,478+b,6,'#fff1a8')).join('')),'t'],
+ ['a jabuticabeira',arv(966,478,'#3c9159','#2c7a48',[[-30,-100],[-8,-128],[22,-140],[34,-104],[4,-96],[-22,-140]].map(([a,b])=>circ(966+a,478+b,6,'#3b1f4a')).join('')),'t'],
+ ['os vasos da varanda',vaso(330,498)+vaso(672,498)+vaso(790,330)+vaso(888,330)],
+ ['a fonte',pa('M250 560h64l-10 16h-44z','#d8cfc4')+ret(277,530,10,30,'#c2b6aa')+pa('M262 534h40l-8 9h-24z','#d8cfc4')+tr('M282 528q-4-20-18 6M282 528q4-20 18 6M282 526v-14','#bff4ff',3)],
+ ['a horta',ret(196,590,92,20,'#9a6a4c','rx="3"')+[208,226,244,262,278].map((x,i)=>pa(`M${x} 590q-10-6-8-18q8 4 8 18q0-14 8-18q2 12-8 18`,i%2?'#6cc26f':'#3f9a5c')+(i%2?circ(x,588,4,'#e8503a'):'')).join('')],
+ ['o banco de madeira',ret(842,528,84,8,'#b5764e')+ret(842,512,84,6,'#b5764e')+ret(842,500,84,6,'#b5764e')+tr('M850 500v50M918 500v50','#6a4436',5)],
+ ['as borboletas',[[350,430,'#ff9472'],[590,470,'#ffd45e'],[820,200,'#fff'],[470,180,'#ff8fa3'],[900,440,'#8fd8ff']].map(([x,y,c])=>pa(`M${x} ${y}q-18-20-20-4q0 12 20 8q20 4 20-8q-2-16-20 4`,c)+tr(`M${x} ${y-4}v14`,'#3a2723',2)).join('')],
+ ['o arco-íris',['#e8486a','#ff9a4d','#ffd84d','#5cc46f','#4aa8e0','#8a6bd1'].map((c,i)=>`<path d="M${170+i*11} 470A${430-i*11} ${430-i*11} 0 0 1 ${1030-i*11} 470" fill="none" stroke="${c}" stroke-width="11" opacity=".8"/>`).join(''),'l']]},
+2029:{t:'Encher de vida',c:'Cada aporte traz vida para a casa',s:['#54304a','#b4586a','#f59a6a','#ffd79a'],i:[
+ ['o cachorro',pa('M700 606v-22q0-8 10-8h34l10-14h14l4 10h8q0 10-12 10v24h-9v-16h-38v16z','#c98a52')+pa('M700 586q-12-6-10-20','none','stroke="#c98a52" stroke-width="6" stroke-linecap="round"')+circ(764,569,2.5,'#2a1a14')+pa('M752 562q-6 4-4 14l8-4z','#8a5530')],
+ ['o gato no telhado',pa('M330 204q-2-24 12-28l-1-12 7 6h8l7-6-1 14q10 8 8 26z','#2b2b38')+tr('M368 200q18 0 14-18','#2b2b38',6)+circ(347,178,2,'#ffe09a')+circ(356,178,2,'#ffe09a')],
+ ['a bicicleta',tr('M912 468m-18 0a18 18 0 1 0 36 0a18 18 0 1 0-36 0M972 468m-18 0a18 18 0 1 0 36 0a18 18 0 1 0-36 0','#26343a',4)+tr('M912 468l18-34h30l12 34M930 434l14 34h-32M960 434l-16 34M958 424h12M924 430h14','#e8486a',4)],
+ ['a bola na piscina',circ(560,526,15,'#fff')+pa('M560 511a15 15 0 0 1 13 22l-13-7z','#e8486a')+pa('M547 533a15 15 0 0 1 0-15l13 8z','#4aa8e0')+pa('M573 533a15 15 0 0 1-26 0l13-7z','#ffd45e')],
+ ['a churrasqueira',ret(300,470,46,18,'#2b2b38','rx="8"')+tr('M308 488l-8 34M338 488l8 34','#2b2b38',4)+ret(296,464,54,6,'#8a8f98')+ret(304,457,14,7,'#b5523c','rx="3"')+ret(324,457,14,7,'#b5523c','rx="3"')+tr('M312 448q-8-10 0-18t0-18M332 446q-8-10 0-18','#fff8',4)],
+ ['a rede no terraço',pa('M794 282q50 52 96 0q-4 44-48 44t-48-44','#ffd45e')+tr('M794 282q50 52 96 0','#e8503a',4)+tr('M812 300v14M830 308v16M850 310v16M870 300v14','#e8503a',3)],
+ ['o guarda-sol','<g transform="translate(14 22)">'+tr('M886 560V470','#fffaf2',5)+pa('M828 486q12-42 58-42t58 42z','#e8486a')+pa('M866 486q4-38 20-42q16 4 20 42z','#fffaf2')+pa('M838 556l12-16h44l26-20 6 6-24 30z','#4aa8e0')+'</g>'],
+ ['o cantinho da música',pa('M806 482q-16 0-16-16 0-10 8-13-5-12 8-14t13 14q8 3 8 13 0 16-21 16','#c9793f')+circ(808,460,5,'#3a2016')+tr('M808 456V396','#5a3a2c',5)+tr('M803 396h10M803 402h10','#e8c79b',3)+tr('M846 470v-38l20-5v36','#fffaf2',4)+circ(841,471,6,'#fffaf2')+circ(861,464,6,'#fffaf2')],
+ ['o almoço de domingo',ret(228,566,104,7,'#fffaf2')+pa('M228 573h104l-6 14h-92z','#ff9472')+tr('M244 586v22M316 586v22','#7d4b36',5)+pa('M262 566q18-22 36 0z','#c8452f')+circ(246,560,5,'#5cb56c')+circ(314,560,6,'#ffd45e')],
+ ['os balões de festa',tr('M736 178L712 128M736 178L738 108M736 178L764 130','#fffaf2',1.5)+pa('M712 130q-20-16-16-34a17 17 0 0 1 32 0q4 18-16 34','#ff9472')+pa('M738 110q-20-16-16-34a17 17 0 0 1 32 0q4 18-16 34','#ffd45e')+pa('M764 132q-20-16-16-34a17 17 0 0 1 32 0q4 18-16 34','#4ac4c0')],
+ ['as bandeirinhas',tr('M190 120Q420 206 640 150T1010 110','#fffaf2',2)+Array.from({length:15},(_,i)=>{const u=i/14,x=205+u*790,y=128+Math.sin(u*Math.PI*1.15)*46-u*10;return pa(`M${x-9} ${y}h18v22l-9-7-9 7z`,['#e8486a','#ffd45e','#4aa8e0','#5cb56c','#ff9472'][i%5])}).join('')],
+ ['os amigos',pessoa(420,612,'#4aa8e0','#c98a62',1)+pessoa(462,614,'#ffd45e','#7a4a34')+pessoa(504,612,'#e8486a','#e8b48e',1)+pessoa(548,614,'#5cb56c','#a86c48')+pessoa(590,612,'#fffaf2','#d9a07a',1)]]},
+2030:{t:'A casa do futuro',c:'Cada aporte moderniza a casa',s:['#0d2b4a','#1f5c86','#57a9b8','#c9ecd0'],i:[
+ ['o 1º painel solar',painel(262)],['o 2º painel solar',painel(362)],['o 3º painel solar',painel(462)],['o 4º painel solar',painel(562)],
+ ['a bateria',ret(908,410,34,56,'#f4f8fa','rx="5"')+ret(915,420,20,6,'#2b4a52','rx="2"')+ret(915,432,20,26,'#5ce08a','rx="2"')+pa('M926 434l-8 12h6l-2 10 9-13h-6z','#0d2b4a')],
+ ['o carregador',ret(776,404,13,40,'#f4f8fa','rx="3"')+circ(782,413,4,'#5ce08a')+tr('M782 444q0 30 34 22','#26343a',4)],
+ ['o carro elétrico',pa('M880 520q0-20 20-22l16-18q4-5 12-5h26q8 0 12 5l12 18q18 2 18 22z','#f4f8fa')+pa('M914 498l12-15h12v15zM943 498v-15h12l10 15z','#1f5c86')+circ(906,520,11,'#26343a')+circ(972,520,11,'#26343a')+circ(906,520,4,'#c8d4da')+circ(972,520,4,'#c8d4da')+pa('M938 502l-7 10h6l-2 8 8-11h-6z','#2fbf71')],
+ ['a turbina de vento',pa('M228 470l5-250h6l5 250z','#f4f8fa')+[0,120,240].map(a=>`<path d="M236 220q10-40 0-92q-12 52 0 92" fill="#f4f8fa" transform="rotate(${a+18} 236 220)"/>`).join('')+circ(236,220,7,'#c8d4da'),'t'],
+ ['o robô jardineiro',pa('M204 610v-10q0-16 18-16h38q20 0 22 20v6z','#ff9472')+circ(220,610,9,'#26343a')+circ(266,610,9,'#26343a')+circ(248,596,5,'#5ce08a')+tr('M226 584v-12','#26343a',3)+circ(226,570,4,'#ffe09a')],
+ ['as luzes inteligentes',ret(252,340,460,7,'#5ff0e0')+ret(240,200,484,4,'#5ff0e0')+pa('M345 500H785L840 568H290Z','none','stroke="#5ff0e0" stroke-width="5"')],
+ ['o drone de entregas',tr('M392 92h96M402 92v-10M478 92v-10M384 80h36M460 80h36','#f4f8fa',4)+ret(418,88,44,16,'#f4f8fa','rx="6"')+circ(440,97,4,'#e8503a')+tr('M428 104v14M452 104v14','#f4f8fa',2)+ret(420,118,40,28,'#c98a52')+ret(436,118,8,28,'#ffd79a')],
+ ['o telescópio',tr('M842 306l-18 24M842 306l18 24M842 306v24','#f4f8fa',4)+`<g transform="rotate(-32 842 300)">${ret(812,292,60,15,'#ffd45e','rx="4"')+ret(868,289,12,21,'#f4f8fa','rx="3"')}</g>`+tr('M900 60l-70 34','#fff',3)+circ(902,59,5,'#fff')]]},
+2031:{t:'Voar alto',c:'Cada aporte solta um balão',s:['#141f42','#3a4a86','#c27a98','#ffc9a3'],i:
+ [['coragem',262,92,38,'#e8486a','#ffd45e'],['constância',364,58,27,'#4ac4c0','#fffaf2'],['paciência',452,116,33,'#ff9472','#fffaf2'],['foco',552,62,36,'#ffd45e','#e8503a'],['saúde',640,128,25,'#5cb56c','#fff1a8'],['família',716,64,33,'#e8503a','#ffc9a3'],['alegria',806,124,38,'#ffd45e','#4aa8e0'],['gratidão',884,56,27,'#fffaf2','#e8486a'],['sabedoria',958,134,34,'#4aa8e0','#fffaf2'],['esperança',224,212,21,'#8fe0b0','#2c7a48'],['parceria',850,218,19,'#ff8fa3','#ffd45e'],['conquista',604,20,20,'#ffd45e','#fffaf2']].map(([n,x,y,q,a,b])=>['o balão da '+n,balao(x,y+14,q,a,b),'l'])},
+2032:{t:'A chave na mão',c:'Cada aporte aproxima a mudança',s:['#7a3b35','#d9745a','#ffb877','#ffe9b0'],i:[
+ ['o tapete vermelho',pa('M716 470h40l22 30h-70z','#c8283f')+tr('M716 470l-8 30M756 470l22 30','#ffd45e',3)],
+ ['o laço na casa',ret(470,214,22,124,'#e8283f')+ret(252,262,460,20,'#e8283f')+pa('M481 272q-64-48-70-8t70 8q64-48 70-8t-70 8','#ff5a6e')+pa('M481 272l-30 50 16-4 14-30 14 30 16 4z','#c8283f')+circ(481,272,11,'#c8283f')],
+ ['o caminhão de mudança',ret(204,532,104,62,'#fffaf2','rx="4"')+pa('M308 552h28l18 22v20h-46z','#ff9472')+pa('M314 558h18l12 15h-30z','#1c4652')+ret(204,566,104,8,'#ff9472')+circ(232,596,12,'#26343a')+circ(328,596,12,'#26343a')+circ(232,596,5,'#c8d4da')+circ(328,596,5,'#c8d4da')],
+ ['as caixas',ret(640,576,44,36,'#c98a52')+ret(686,582,38,30,'#d9a06a')+ret(658,546,38,30,'#d9a06a')+ret(658,576,8,36,'#ffe0b0')+ret(701,582,7,30,'#ffe9c8')+ret(673,546,7,30,'#ffe9c8')],
+ ['a placa de vendida',tr('M884 612v-86','#7d4b36',7)+`<g transform="rotate(-3 900 548)">${ret(836,522,128,44,'#fffaf2','rx="5"')}<text x="900" y="552" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="25" fill="#c8283f">VENDIDA</text></g>`],
+ ['o brinde',[[440,12],[486,-12]].map(([x,a])=>`<g transform="rotate(${a} ${x} 590)">${pa(`M${x-12} 546h24l-5 34h-14z`,'#fff6d8')+pa(`M${x-10} 556h20l-4 24h-12z`,'#ffd45e')+tr(`M${x} 580v26M${x-9} 608h18`,'#fff6d8',3)}</g>`).join('')+[[452,534],[470,522],[464,540]].map(([x,y])=>circ(x,y,3,'#fff')).join('')],
+ ['os confetes',Array.from({length:70},(_,i)=>{const x=200+(i*137)%800,y=10+(i*83)%300;return `<rect x="${x}" y="${y}" width="9" height="5" fill="${['#e8283f','#ffd45e','#4ac4c0','#fffaf2','#ff9472'][i%5]}" transform="rotate(${i*47%180} ${x} ${y})"/>`}).join('')],
+ ['a chave de casa',circ(600,96,120,'url(#halo)')+`<g transform="rotate(-18 600 96)"><circle cx="536" cy="96" r="30" fill="none" stroke="#ffcf4a" stroke-width="15"/>${ret(564,88,112,16,'#ffcf4a','rx="3"')+ret(640,102,13,24,'#ffcf4a')+ret(662,102,13,18,'#ffcf4a')+ret(564,88,112,5,'#fff1a8','rx="2"')}</g>`]]}};
+let cena=0;function monta(){if(cena===ano)return;cena=ano;const T=TEMA[ano],g={f:'',t:'',l:''};(T.i||[]).forEach(([n,d,c='f'],i)=>g[c]+=`<g class="it" data-i="${i}">${d}</g>`);$('frente').innerHTML=g.f;$('tras').innerHTML=g.t;$('longe').innerHTML=g.l;
+ T.s.forEach((c,i)=>$('s'+i).setAttribute('stop-color',c));document.documentElement.style.setProperty('--ceu',T.s[0]);document.querySelector('meta[name=theme-color]').content=T.s[0];
+ $('tema').textContent=`${ano}: ${T.t}`;$('tc').textContent=T.c}
+const item=i=>TEMA[ano].i?TEMA[ano].i[i][0]:M[i][1];
+
 
 $('meses').innerHTML=M.map((m,i)=>`<button type="button" id="m${i}" aria-pressed="false"><b>${m[0]}</b><span>${m[1]}</span><i id="v${i}"></i></button>`).join('');
 for(const p of['c0','c1'])$(p).innerHTML=C.map(([k,n,d])=>`<label for="${p+k}">${n}<input id="${p+k}" inputmode="decimal" autocomplete="off">${d?`<small>${d}</small>`:''}</label>`).join('');
@@ -192,35 +262,43 @@ $('c0taxa').value='10';$('c0corr').value='5';
 const campos=()=>{$('ja').textContent=ano<Y1?`Valores de ${ano}. Os anos seguintes partem deles, com a correção.`:`Valores de ${ano}, até agosto.`;K.forEach(([k])=>{const v=val(ano,k);$('c1'+k).value=v?v.toLocaleString('pt-BR'):''});$('c1dec').closest('label').hidden=ano===Y1;G.forEach(([k])=>$('c1'+k).value=st[k]||k==='corr'?st[k].toLocaleString('pt-BR'):'')};
 function ler(p){const c={};for(const[k,n]of C){const x=$(p+k).value.trim(),v=x?num(x):0;if(!ok(v)||(k==='mes'&&!v)||(['corr','taxa'].includes(k)&&v>50))return{erro:`Confira o campo "${n}".`};c[k]=v}return{c}}
 const fechou=y=>st.anos[y].em>=(y===Y1?`${y}-08-01`:`${y}-12-01`);
-function esperado(y){const k=(1+st.taxa/100)**(1/12);let a=st.ini;for(let w=Y0;w<=y;w++){for(let i=0;i<nm(w);i++)a=a*k+ap(i,w);if(w<y&&fechou(w))a=st.anos[w].pat}return a}
+function esperado(y){const k=(1+st.taxa/100)**(1/12);let a=st.ini;for(let w=Y0;w<=y;w++){for(let i=0;i<nm(w);i++)a=a*k+ap(i,w)+st.anos[w].ext.reduce((s,e)=>s+(e.m===i?e.v:0),0);if(w<y&&fechou(w))a=st.anos[w].pat}return a}
 function linha(){if(!st)return;const el=$('linha'),W=el.clientWidth,H=300,l=8,r=W-14,t=34,b=H-34,n=nm(ano),T=meta(ano);if(!W)return;
  const PL=[0];for(let i=0;i<n;i++)PL.push(PL[i]+ap(i));const mei=PL.findIndex(v=>v>=T/2);$('tl').textContent=`Em ${M[mei-1][0].toLowerCase()}, você passa da metade`;
- const d=st.anos[ano].done,u=d.length?Math.max(...d)+1:0,V=[0];for(let i=0;i<u;i++)V.push(V[i]+(d.includes(i)?ap(i):0));
- const X=i=>l+20+(r-l-30)*i/n,Y=v=>b-(b-t)*v/(T*1.04),P=PL.map((v,i)=>`${X(i)} ${Y(v)}`).join('L');
+ const d=st.anos[ano].done,E=st.anos[ano].ext,u=Math.max(0,...d.map(i=>i+1),...E.map(e=>e.m+1)),V=[0];for(let i=0;i<u;i++)V.push(V[i]+(d.includes(i)?ap(i):0)+E.reduce((s,e)=>s+(e.m===i?e.v:0),0));const tp=Math.max(T,V[u])*1.04;
+ const X=i=>l+20+(r-l-30)*i/n,Y=v=>b-(b-t)*v/tp,P=PL.map((v,i)=>`${X(i)} ${Y(v)}`).join('L');
  let o=`<path d="M${P}L${X(n)} ${b}L${X(0)} ${b}Z" fill="#ff9472" opacity=".14"/><path d="M${P}" fill="none" stroke="#ff9472" stroke-width="3"/>`;
  'Início,Jan,Fev,Mar,Abr,Mai,Jun,Jul,Ago,Set,Out,Nov,Dez'.split(',').slice(0,n+1).forEach((m,i)=>{if(W>560||i%(n===8?2:3)===0)o+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${m}</text>`});
- o+=`<circle cx="${X(mei)}" cy="${Y(PL[mei])}" r="6" fill="#ff9472"/><circle cx="${X(n)}" cy="${Y(T)}" r="7" fill="#fdf1e3"/><text class="f" x="${r}" y="${Y(T)-14}" text-anchor="end">${R(T)}</text>`;
+ o+=`<circle cx="${X(mei)}" cy="${Y(PL[mei])}" r="6" fill="#ff9472"/><circle cx="${X(n)}" cy="${Y(T)}" r="7" fill="#fdf1e3"/>`+(V[u]>T?'':`<text class="f" x="${r}" y="${Y(T)-14}" text-anchor="end">${R(T)}</text>`);
  o+=`<path d="M${V.map((v,i)=>X(i)+' '+Y(v)).join('L')}" fill="none" stroke="#ffe09a" stroke-width="4"/>`+V.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="#ffe09a"/>`).join('');
- if(u&&u<n){const f=u>n/2;o+=`<text class="f" x="${X(u)+(f?0:8)}" y="${Math.min(b-6,Y(V[u])+26)}" text-anchor="${f?'end':'start'}">Você: ${R(V[u])}</text>`}el.innerHTML=o}
+ if(u&&(u<n||V[u]>T)){const f=u>n/2;o+=`<text class="f" x="${X(u)+(f?0:8)}" y="${V[u]>T?Math.max(16,Y(V[u])-12):Math.min(b-6,Y(V[u])+26)}" text-anchor="${f?'end':'start'}">Você: ${R(V[u])}${V[u]>T?' de '+R(T):''}</text>`}el.innerHTML=o}
 function patr(){const a=st.anos[ano],e=esperado(ano),q=ano===Y1?`agosto de ${ano}`:`o fim de ${ano}`;if(document.activeElement!==$('pat'))$('pat').value=a.pat>=0?a.pat.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
  if(!st.ini){$('esp').textContent='';$('cmp').textContent='Para ver o valor esperado, preencha o patrimônio de partida em Ajustes e backup.';return}
  $('esp').textContent=`Esperado para ${q}: ${R(e)}`;const dif=a.pat-e;
  $('cmp').textContent=!(a.pat>=0)?'O cálculo soma o patrimônio de partida, os aportes do plano e o rendimento estimado.':!fechou(ano)?`Guardado em ${a.em.split('-').reverse().join('/')}. A comparação aparece quando você preencher no fim do período.`:Math.abs(dif)<1?'Você terminou o período no valor esperado.':`Você terminou o período ${R(dif)} ${dif>0?'acima':'abaixo'} do esperado. Os próximos anos partem do valor real.`}
-function ver(){$('ini').hidden=!!st;$('painel').hidden=!st;if(!st)return;
- const T=meta(ano),J=junto(ano),falta=T-J,p=J/T*100,n=nm(ano),pr=M.findIndex((_,i)=>i<n&&!feito(i));
- $('tit').textContent=falta>0?`Faltam ${R(falta)} para juntar em ${ano}`:`${ano} completo: ${R(T)} juntados`;
- $('prox').textContent=pr<0?'A casa está toda acesa. Parabéns.':`Próxima luz: ${M[pr][1]}${extra(pr)}. Acende com o aporte de ${M[pr][0].toLowerCase()}, de ${R(ap(pr))}.`;
- $('anos').innerHTML=ANOS.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===ano}">${y}<i><b style="width:${junto(y)/meta(y)*100}%"></b></i></button>`).join('');
- $('cheio').style.width=p+'%';$('pct').textContent=p.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';$('sp').textContent=`dos aportes de ${ano}`;$('falta').textContent=falta>0?'Faltam '+R(falta):'Nada falta';$('sf').textContent=`de ${R(T)}`;$('trilho').setAttribute('aria-label',`${$('pct').textContent} dos aportes de ${ano}`);
- document.querySelectorAll('.lz[data-m]').forEach(g=>g.classList.toggle('on',prev||feito(dono(+g.dataset.m))));$('estrelas').classList.toggle('on',prev||p>=50);
- M.forEach((m,i)=>{const b=$('m'+i);b.hidden=i>=n;if(i>=n)return;b.setAttribute('aria-pressed',feito(i));b.className=nota(i)?'r':'';b.querySelector('span').textContent=m[1]+extra(i);$('v'+i).textContent=R(ap(i))+nota(i)});
- const ext=(k,m)=>feito(m)?val(ano,k):0,F=[['Aportes mensais',val(ano,'mes')*n,st.anos[ano].done.length*val(ano,'mes')],['PLR',val(ano,'plr'),ext('plr',2)],['Saque do FGTS',val(ano,'fgts'),ext('fgts',7)],['Décimo terceiro',val(ano,'dec'),ext('dec',11)]],mx=Math.max(...F.map(f=>f[1]));
+function ver(){$('ini').hidden=!!st;$('painel').hidden=!st;if(!st)return;monta();
+ const T=meta(ano),J=junto(ano),falta=T-J,p=J/T*100,n=nm(ano),pr=M.findIndex((_,i)=>i<n&&!feito(i)),X=st.anos[ano].ext,xs=exs(ano),fim=falta<=0;
+ $('tit').textContent=!fim?`Faltam ${R(falta)} para juntar em ${ano}`:falta<0?`${ano} superado em ${R(falta)}`:`${ano} completo: ${R(T)} juntados`;
+ $('prox').textContent=pr<0?(fim?(ano<Y1?`Tudo pronto. Em ${ano+1}: ${TEMA[ano+1].t.toLowerCase()}.`:'Tudo pronto. A casa é sua.'):'Todos os meses feitos.'):`${fim?'Meta batida, e ainda dá para completar a cena':'A seguir: '+item(pr)}. ${fim?'A seguir: '+item(pr)+'.':`Chega com o aporte de ${M[pr][0].toLowerCase()}, de ${R(ap(pr))}.`}`;
+ $('anos').innerHTML=ANOS.map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===ano}">${y}<i><b style="width:${Math.min(100,junto(y)/meta(y)*100)}%"></b></i></button>`).join('');
+ $('cheio').style.width=Math.min(100,p)+'%';$('pct').textContent=p.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';$('sp').textContent=`dos aportes de ${ano}`;$('falta').textContent=!fim?'Faltam '+R(falta):falta<0?R(falta)+' a mais':'Nada falta';$('sf').textContent=`de ${R(T)}`;$('trilho').setAttribute('aria-label',`${$('pct').textContent} dos aportes de ${ano}`);
+ document.querySelectorAll('.lz[data-m]').forEach(g=>g.classList.toggle('on',prev||ano>Y0||feito(+g.dataset.m)));document.querySelectorAll('.it').forEach(g=>g.classList.toggle('on',prev||feito(+g.dataset.i)));
+ $('fogos').classList.toggle('on',ano===Y0&&(prev||fim));$('estrelas').classList.toggle('on',[2027,2030,2031].includes(ano)&&(prev||ano>Y0||p>=50));
+ $('ouro').innerHTML=X.slice(0,14).map((_,i)=>{const x=232+(i*211)%740,y=34+(i*67)%130;return circ(x,y,30,'url(#halo)')+`<path d="M${x} ${y-15}l4.5 10 11 1-8 7.500 2.500 11-10-6-10 6 2.500-11-8-7.500 11-1z" fill="#ffd23f" stroke="#fff1a8" stroke-width="1.500"/>`}).join('');
+ M.forEach((m,i)=>{const b=$('m'+i);b.hidden=i>=n;if(i>=n)return;b.setAttribute('aria-pressed',feito(i));b.className=nota(i)?'r':'';b.querySelector('span').textContent=item(i);$('v'+i).textContent=R(ap(i))+nota(i)});
+ $('lx').innerHTML=X.map((e,i)=>({...e,i})).sort((a,b)=>a.m-b.m).map(e=>`<li><span>${M[e.m][0]}</span><b>+ ${R(e.v)}</b><button type="button" data-x="${e.i}" aria-label="Apagar extra de ${M[e.m][0]}, ${R(e.v)}">Apagar</button></li>`).join('');
+ const ext=(k,m)=>feito(m)?val(ano,k):0,F=[['Aportes mensais',val(ano,'mes')*n,st.anos[ano].done.length*val(ano,'mes')],['PLR',val(ano,'plr'),ext('plr',2)],['Saque do FGTS',val(ano,'fgts'),ext('fgts',7)],['Décimo terceiro',val(ano,'dec'),ext('dec',11)]],mx=Math.max(xs,...F.map(f=>f[1]));
  const bar=(n,t,f,w,txt,c='')=>`<div class="f1${c}"><span>${n}</span><div class="t" style="width:${Math.max(12,w)}%"><div style="width:${Math.min(100,f/t*100)}%"></div></div><b>${txt}</b></div>`;
- $('fontes').innerHTML=F.filter(f=>f[1]>0).map(([n,t,f])=>bar(n,t,f,t/mx*100,f>=t?'Completo':'Faltam '+R(t-f))).join('');
+ $('fontes').innerHTML=F.filter(f=>f[1]>0).map(([n,t,f])=>bar(n,t,f,t/mx*100,f>=t?'Completo':'Faltam '+R(t-f))).join('')+(xs?bar('Extras',xs,xs,xs/mx*100,'+ '+R(xs)):'');
  const mt=ANOS.map(meta),mm=Math.max(...mt);$('metas').innerHTML=ANOS.map((y,i)=>bar(y===Y1?y+', até agosto':y,mt[i],junto(y),mt[i]/mm*100,R(mt[i]),y===ano?' hoje':'')).join('');
  $('sa').textContent=`Os aportes sobem ${st.corr.toLocaleString('pt-BR')}% ao ano para acompanhar a inflação.`;patr();linha()}
-const bot=()=>{$('previa').setAttribute('aria-pressed',prev);$('previa').textContent=prev?'Voltar para hoje':'Ver a casa toda acesa'};
-$('anos').onclick=e=>{const b=e.target.closest('button');if(!b)return;ano=+b.dataset.y;prev=false;bot();for(const i of['msg','msj','msb'])$(i).textContent='';document.activeElement?.blur();campos();ver();$('anos').querySelector(`[data-y="${ano}"]`).focus({preventScroll:true})};
+// meses do ano escolhido; começa no mês atual quando o ano é o corrente
+function mesesX(){const h=new Date(),c=h.getFullYear()===ano?h.getMonth():0;$('xm').innerHTML=M.slice(0,nm(ano)).map((m,i)=>`<option value="${i}"${i===Math.min(c,nm(ano)-1)?' selected':''}>${m[0]}</option>`).join('')}
+mesesX();
+$('fx').onsubmit=async e=>{e.preventDefault();const v=num($('xv').value);if(!(ok(v)&&v>0)){$('msx').textContent='Digite quanto você aportou a mais, como 500,00.';return}st.anos[ano].ext.push({m:+$('xm').value,v:cent(v)});$('xv').value='';$('xv').blur();prev=false;bot();ver();$('msx').textContent=await salvar()?'Extra lançado. Olhe a estrela no céu.':'Não foi possível salvar.'};
+$('lx').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.anos[ano].ext.splice(+b.dataset.x,1);$('msx').textContent='Extra apagado.';ver();salvar()};
+const bot=()=>{$('previa').setAttribute('aria-pressed',prev);$('previa').textContent=prev?'Voltar para hoje':'Ver tudo pronto'};
+$('anos').onclick=e=>{const b=e.target.closest('button');if(!b)return;ano=+b.dataset.y;prev=false;bot();mesesX();for(const i of['msg','msj','msb','msx'])$(i).textContent='';document.activeElement?.blur();campos();ver();$('anos').querySelector(`[data-y="${ano}"]`).focus({preventScroll:true})};
 M.forEach((_,i)=>$('m'+i).onclick=()=>{const a=st.anos[ano];a.done=a.done.includes(i)?a.done.filter(x=>x!==i):[...a.done,i];prev=false;bot();ver();salvar()});
 $('previa').onclick=()=>{prev=!prev;bot();ver();if(prev)$('casa').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('fm').onsubmit=async e=>{e.preventDefault();const x=$('pat').value.trim(),v=num(x),a=st.anos[ano];if(x&&!ok(v)){$('msg').textContent='Digite um valor, com vírgula nos centavos.';return}if(x){a.pat=cent(v);a.em=hojeISO()}else{delete a.pat;delete a.em}$('pat').blur();ver();$('msg').textContent=await salvar()?'Guardado.':'Não foi possível salvar.'};
@@ -246,7 +324,7 @@ const tent=()=>{try{const x=JSON.parse(localStorage.getItem(CT));return{n:+x.n||
 function tela(m,tit,txt,sec){trava=m;dig='';bolas();$('tt').textContent=tit;$('tp').textContent=txt;$('sec').textContent=sec||'';$('sec').hidden=!sec;$('tranca').hidden=false;document.querySelector('main').inert=true;$('aviso').inert=true;document.body.style.overflow='hidden'}
 function some(){trava=null;dig=um='';apagar=false;$('tranca').hidden=true;document.querySelector('main').inert=false;$('aviso').inert=false;document.body.style.overflow='';linha()}
 const criar=(txt)=>{um='';tela('criar','Crie um PIN de 6 números',txt||'O app vai pedir este PIN toda vez que abrir.',chave?'Cancelar':'')};
-function pedir(txt){st=null;chave=null;apagar=false;ver();$('ini').hidden=true;$('tit').textContent='Minha casa';$('prox').textContent='';$('pat').value='';for(const i of['linha','fontes','metas','anos','esp','cmp','tl','sf','falta','pct'])$(i).innerHTML='';C.forEach(([k])=>$('c1'+k).value='');M.forEach((_,i)=>$('v'+i).textContent='');document.querySelectorAll('.lz').forEach(g=>g.classList.remove('on'));tela('abrir','Digite o seu PIN',txt||'','Esqueci o PIN');espera()}
+function pedir(txt){st=null;chave=null;apagar=false;ver();$('ini').hidden=true;$('tit').textContent='Minha casa';$('prox').textContent='';$('pat').value='';for(const i of['ouro','lx','linha','fontes','metas','anos','esp','cmp','tl','sf','falta','pct'])$(i).innerHTML='';C.forEach(([k])=>$('c1'+k).value='');M.forEach((_,i)=>$('v'+i).textContent='');$('xv').value='';document.querySelectorAll('.lz,.it').forEach(g=>g.classList.remove('on'));tela('abrir','Digite o seu PIN',txt||'','Esqueci o PIN');espera()}
 function espera(){clearInterval(relogio);const f=()=>{const s=Math.ceil((tent().ate-Date.now())/1000),e=s>0&&trava==='abrir';$('teclas').querySelectorAll('button').forEach(b=>b.disabled=e);if(e)$('tp').textContent=`Muitas tentativas. Espere ${s>90?Math.ceil(s/60)+' minutos':s+' segundos'}.`;else{clearInterval(relogio);if($('tp').textContent.startsWith('Muitas'))$('tp').textContent=''}};f();if(tent().ate>Date.now())relogio=setInterval(f,1000)}
 async function pronto(){const p=dig;ocupado=true;try{
  if(trava==='criar'){if(/^(\d)\1{5}$/.test(p)||'01234567890'.includes(p)||'09876543210'.includes(p))return criar('Esse PIN é fácil de adivinhar. Escolha outro.');um=p;return tela('repetir','Digite o PIN de novo','Guarde bem: sem ele, só um backup recupera os dados.','Voltar')}
