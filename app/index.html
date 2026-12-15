@@ -137,13 +137,13 @@ details{margin-top:30px}summary{font-size:20px;font-weight:600;min-height:44px;d
 {
 const $=s=>document.getElementById(s),CH='minha-casa-2027';
 const M=[['Janeiro','o jardim'],['Fevereiro','a entrada'],['Março','a sala de estar','plr','PLR'],['Abril','a cozinha'],['Maio','a suíte'],['Junho','o escritório'],['Julho','a fachada'],['Agosto','a piscina','fgts','FGTS'],['Setembro','a escada'],['Outubro','as palmeiras'],['Novembro','a garagem'],['Dezembro','a festa no terraço','dec','13º']];
-const C=[['ini','Patrimônio de partida','Quanto você tinha antes do primeiro aporte de 2027'],['meta','Meta para o fim de 2027',''],['mes','Aporte de cada mês',''],['plr','PLR líquida, em março','Deixe vazio se ainda não souber'],['fgts','Saque do FGTS, em agosto','Deixe vazio se não tiver'],['dec','Décimo terceiro, em dezembro','Deixe vazio se não for aportar'],['taxa','Rendimento estimado ao ano (%)','Só para desenhar a linha do plano']];
+const C=[['ini','Patrimônio de partida','Quanto você tinha antes do primeiro aporte de 2027. Use 0 para contar só os aportes do ano'],['meta','Meta para o fim de 2027',''],['mes','Aporte de cada mês',''],['plr','PLR líquida, em março','Deixe vazio se ainda não souber'],['fgts','Saque do FGTS, em agosto','Deixe vazio se não tiver'],['dec','Décimo terceiro, em dezembro','Deixe vazio se não for aportar'],['taxa','Rendimento estimado ao ano (%)','Só para desenhar a linha do plano']];
 const R=v=>'R$ '+Math.abs(v).toLocaleString('pt-BR',{maximumFractionDigits:0}),cent=v=>Math.round(v*100)/100;
 // st: {v, cfg:{...C}, bal, done:{mes:valor somado}, hist:{mes:patrimônio}}
 let st=null,prev=false;
 const ap=i=>st.cfg.mes+(M[i][2]?st.cfg[M[i][2]]:0),nota=i=>M[i][2]&&st.cfg[M[i][2]]?' com '+M[i][3]:'',feito=i=>i in st.done;
 const num=x=>{let t=String(x).replace(/[^\d.,]/g,'');t=t.includes(',')?t.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(t)?t.replace(/\./g,''):t;return parseFloat(t)};
-const valida=x=>{const c=x?.cfg;if(!c||!C.every(([k])=>Number.isFinite(c[k])&&c[k]>=0)||!(c.ini>0&&c.meta>0&&c.mes>0&&Number.isFinite(x.bal)&&x.bal>0))return null;
+const valida=x=>{const c=x?.cfg;if(!c||!C.every(([k])=>Number.isFinite(c[k])&&c[k]>=0)||!(c.meta>0&&c.mes>0&&Number.isFinite(x.bal)&&x.bal>=0))return null;
  const lim=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>/^([0-9]|1[01])$/.test(k)&&Number.isFinite(v)));return{v:1,cfg:Object.fromEntries(C.map(([k])=>[k,c[k]])),bal:x.bal,done:lim(x.done),hist:lim(x.hist)}};
 // Com PIN, o localStorage guarda só {enc,it,sal,iv,ct}. O PIN nunca é gravado: ele gera a chave (PBKDF2)
 // e o AES-GCM só abre os dados se a chave estiver certa. A chave fica na memória até o app travar.
@@ -171,8 +171,8 @@ s='';for(const[x,y,r,c]of[[420,96,52,'#ffe09a'],[610,66,40,'#ff9472'],[840,110,5
 $('meses').innerHTML=M.map((m,i)=>`<button type="button" id="m${i}" aria-pressed="false"><b>${m[0]}</b><span>${m[1]}</span><i id="v${i}"></i></button>`).join('');
 for(const p of['c0','c1'])$(p).innerHTML=C.map(([k,n,d])=>`<label for="${p+k}">${n}<input id="${p+k}" inputmode="decimal" autocomplete="off">${d?`<small>${d}</small>`:''}</label>`).join('');
 $('c0taxa').value='10';
-const campos=()=>C.forEach(([k])=>$('c1'+k).value=st.cfg[k]?st.cfg[k].toLocaleString('pt-BR'):'');
-function ler(p){const c={};for(const[k,n]of C){const x=$(p+k).value.trim(),v=x?num(x):0;if(!Number.isFinite(v)||v>=1e9||(['ini','meta','mes'].includes(k)&&!(v>0)))return{erro:`Confira o campo "${n}".`};c[k]=v}if(c.taxa>50)return{erro:'O rendimento deve ser menor que 50% ao ano.'};if(c.meta<=c.ini)return{erro:'A meta precisa ser maior que o patrimônio de partida.'};return{c}}
+const campos=()=>C.forEach(([k])=>$('c1'+k).value=st.cfg[k]||k==='ini'?st.cfg[k].toLocaleString('pt-BR'):'');
+function ler(p){const c={};for(const[k,n]of C){const x=$(p+k).value.trim(),v=x?num(x):0;if(!Number.isFinite(v)||v>=1e9||(k==='ini'&&!x)||(['meta','mes'].includes(k)&&!(v>0)))return{erro:`Confira o campo "${n}".`};c[k]=v}if(c.taxa>50)return{erro:'O rendimento deve ser menor que 50% ao ano.'};if(c.meta<=c.ini)return{erro:'A meta precisa ser maior que o patrimônio de partida.'};return{c}}
 function plano(){const k=(1+st.cfg.taxa/100)**(1/12),o=[st.cfg.ini];let a=st.cfg.ini;for(let i=0;i<12;i++){a=a*k+ap(i);o.push(a)}return o}
 const casa=v=>'R$ '+(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
 function linha(){if(!st)return;const el=$('linha'),W=el.clientWidth,H=320,l=8,r=W-14,t=34,b=H-34;if(!W)return;
@@ -203,13 +203,13 @@ function ver(){$('ini').hidden=!!st;$('painel').hidden=!st;if(!st)return;
  $('fontes').innerHTML=F.filter(f=>f[1]>0).map(([n,t,f])=>`<div class="f1"><span>${n}</span><div class="t" style="width:${Math.max(12,t/mx*100)}%"><div style="width:${Math.min(100,f/t*100)}%"></div></div><b>${f>=t-.5?'Completo':R(t-f)}</b></div>`).join('');linha()}
 const anota=()=>{const k=Object.keys(st.done).map(Number);if(k.length)st.hist[Math.max(...k)]=st.bal};
 const bot=()=>{$('previa').setAttribute('aria-pressed',prev);$('previa').textContent=prev?'Voltar para hoje':'Ver a casa toda acesa'};
-M.forEach((_,i)=>$('m'+i).onclick=()=>{if(feito(i)){st.bal=cent(st.bal-st.done[i]);delete st.done[i];delete st.hist[i]}else{st.done[i]=ap(i);st.bal=cent(st.bal+ap(i))}anota();prev=false;bot();ver();salvar()});
+M.forEach((_,i)=>$('m'+i).onclick=()=>{if(feito(i)){st.bal=Math.max(0,cent(st.bal-st.done[i]));delete st.done[i];delete st.hist[i]}else{st.done[i]=ap(i);st.bal=cent(st.bal+ap(i))}anota();prev=false;bot();ver();salvar()});
 $('previa').onclick=()=>{prev=!prev;bot();ver();if(prev)$('casa').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('fm').onsubmit=async e=>{e.preventDefault();const v=num($('pat').value);if(!(v>0&&v<1e9)){$('msg').textContent='Digite um valor válido, com vírgula nos centavos.';return}st.bal=cent(v);anota();$('pat').blur();ver();$('msg').textContent=await salvar()?'Patrimônio atualizado.':'Não foi possível salvar.'};
+$('fm').onsubmit=async e=>{e.preventDefault();const v=num($('pat').value);if(!(v>=0&&v<1e9)){$('msg').textContent='Digite um valor válido, com vírgula nos centavos.';return}st.bal=cent(v);anota();$('pat').blur();ver();$('msg').textContent=await salvar()?'Patrimônio atualizado.':'Não foi possível salvar.'};
 $('f0').onsubmit=e=>{e.preventDefault();const{c,erro}=ler('c0');if(erro){$('msi').textContent=erro;$('msi').scrollIntoView({block:'center'});return}st={v:1,cfg:c,bal:c.ini,done:{},hist:{}};campos();ver();scrollTo(0,0);criar()};
 $('f1').onsubmit=async e=>{e.preventDefault();const{c,erro}=ler('c1');if(erro){$('msj').textContent=erro;return}
- const semAporte=!Object.keys(st.done).length&&st.bal===st.cfg.ini;st.cfg=c;if(semAporte)st.bal=c.ini;
- for(const i in st.done){const n=ap(i);st.bal=cent(st.bal+n-st.done[i]);st.done[i]=n}anota();ver();$('msj').textContent=await salvar()?'Ajustes salvos.':'Não foi possível salvar.'};
+ const dif=c.ini-st.cfg.ini;st.cfg=c;st.bal=Math.max(0,cent(st.bal+dif));for(const k in st.hist)st.hist[k]=Math.max(0,cent(st.hist[k]+dif));
+ for(const i in st.done){const n=ap(i);st.bal=Math.max(0,cent(st.bal+n-st.done[i]));st.done[i]=n}anota();ver();$('msj').textContent=await salvar()?'Ajustes salvos.':'Não foi possível salvar.'};
 $('exp').onclick=async()=>{const n='minha-casa-2027-backup.json',f=new File([JSON.stringify(st,null,1)],n,{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});$('msb').textContent='Backup pronto.';return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);$('msb').textContent='Backup baixado.'};
