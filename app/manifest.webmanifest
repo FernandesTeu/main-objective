@@ -1,0 +1,2 @@
+{"name":"Minha casa 2027","short_name":"Minha casa","id":"./","start_url":"./","scope":"./","lang":"pt-BR","display":"standalone","orientation":"portrait","background_color":"#0c3440","theme_color":"#0c3440",
+"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
